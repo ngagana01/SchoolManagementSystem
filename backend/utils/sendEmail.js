@@ -3,12 +3,17 @@ const nodemailer = require("nodemailer");
 
 const sendEmail = async (to, subject, message) => {
   try {
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_APP_PASSWORD) {
+      throw new Error(
+        "EMAIL_USER or EMAIL_APP_PASSWORD is missing from .env"
+      );
+    }
+
     const transporter = nodemailer.createTransport({
       service: "gmail",
-
       auth: {
         user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_APP_PASSWORD,
+        pass: process.env.EMAIL_APP_PASSWORD.replace(/\s/g, ""),
       },
     });
 
@@ -30,6 +35,7 @@ const sendEmail = async (to, subject, message) => {
 
     console.log("Email sent successfully to:", to);
     return true;
+
   } catch (error) {
     console.error("Email sending error:", error.message);
     throw new Error("Unable to send verification email.");

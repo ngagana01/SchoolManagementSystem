@@ -60,6 +60,7 @@ const router = express.Router();
 
 const authMiddleware = require("../middleware/authMiddleware");
 const roleMiddleware = require("../middleware/roleMiddleware");
+const studentUpload = require("../middleware/studentUpload");
 
 const {
   addStudent,
@@ -71,13 +72,17 @@ const {
 } = require("../controllers/studentController");
 
 // Add student - Admin and Teacher
+// Add student - Admin and Teacher
 router.post(
   "/students",
   authMiddleware,
   roleMiddleware("admin", "teacher"),
+  studentUpload.fields([
+    { name: "studentPhoto", maxCount: 1 },
+    { name: "transferCertificate", maxCount: 1 },
+  ]),
   addStudent
 );
-
 // View all students - Admin, Principal, Teacher and Accountant
 router.get(
   "/students",

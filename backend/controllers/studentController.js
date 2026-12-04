@@ -151,6 +151,9 @@ const Subject = require("../models/Subject");
 // ========================================
 // ADD STUDENT - Admin and Teacher
 // ========================================
+// ========================================
+// ADD STUDENT - Admin and Teacher
+// ========================================
 const addStudent = async (req, res) => {
   try {
     const studentData = { ...req.body };
@@ -159,6 +162,18 @@ const addStudent = async (req, res) => {
     delete studentData.user;
     delete studentData._id;
 
+    // Save uploaded student photo path
+    if (req.files?.studentPhoto?.[0]) {
+      studentData.studentPhoto =
+        `/uploads/${req.files.studentPhoto[0].filename}`;
+    }
+
+    // Save uploaded transfer certificate path
+    if (req.files?.transferCertificate?.[0]) {
+      studentData.transferCertificate =
+        `/uploads/${req.files.transferCertificate[0].filename}`;
+    }
+
     const student = await Student.create(studentData);
 
     res.status(201).json({
@@ -166,7 +181,10 @@ const addStudent = async (req, res) => {
       message: "Student Added Successfully",
       data: student,
     });
+
   } catch (error) {
+    console.error("Add Student Error:", error);
+
     res.status(400).json({
       success: false,
       message: error.message,

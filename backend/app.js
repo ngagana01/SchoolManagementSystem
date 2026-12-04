@@ -28,6 +28,8 @@ const dashboardRoute = require("./routes/dashboardRoute");
 const studentMarksRoutes = require("./routes/studentMarksRoutes");
 const announcementRoutes = require("./routes/announcementRoutes");
 const examRoutes = require("./routes/examRoutes");
+const smsRoutes = require("./routes/smsRoutes");
+const expenseRoutes = require("./routes/expenseRoutes");
 
 const app = express();
 
@@ -67,6 +69,8 @@ app.use("/api/assignments", assignmentRoutes);
 app.use("/api/salaries", salaryRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/exams", examRoutes);
+app.use("/api/sms", smsRoutes);
+app.use("/api/expenses", expenseRoutes);
 
 
 module.exports = app;
