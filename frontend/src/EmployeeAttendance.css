@@ -1,0 +1,179 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.add-employee-attendance-page,
+.add-employee-attendance-page * {
+  box-sizing: border-box;
+}
+
+.add-employee-attendance-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.add-attendance-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 20px;
+  margin-bottom: 15px;
+  color: white;
+  background: linear-gradient(90deg, #5736b6, #704bd4);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.add-attendance-heading strong {
+  font-weight: 600;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.add-attendance-card {
+  width: 100%;
+  max-width: 430px;
+  margin: 22px auto 30px;
+  overflow: hidden;
+  border: 1px solid #dfd0ff;
+  border-radius: 12px;
+  background: #f8f5ff;
+  box-shadow: 0 2px 8px rgba(75, 47, 130, 0.04);
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.add-attendance-card-header {
+  padding: 12px 15px;
+  background: #aa8aff;
+  color: white;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.add-attendance-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 30px 25px;
+}
+
+.add-attendance-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.add-attendance-field label {
+  color: #5538a9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.add-attendance-field input,
+.add-attendance-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #9580c9;
+  border-radius: 20px;
+  outline: none;
+  background: white;
+  color: #333;
+  font-size: 13px;
+}
+
+.add-attendance-field input:focus,
+.add-attendance-field select:focus {
+  border-color: #7650db;
+  box-shadow: 0 0 0 2px rgba(118, 80, 219, 0.1);
+}
+
+.add-attendance-field input:disabled,
+.add-attendance-field select:disabled {
+  background: #f1eef8;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.add-attendance-submit {
+  align-self: center;
+  min-width: 110px;
+  margin-top: 3px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 4px;
+  background: #5277ff;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.add-attendance-submit:hover {
+  background: #3c60e8;
+}
+
+.add-attendance-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .add-attendance-card {
+    margin-top: 18px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .add-attendance-heading {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .add-attendance-card {
+    max-width: 100%;
+    margin: 15px auto 25px;
+  }
+
+  .add-attendance-form {
+    padding: 20px 18px;
+    gap: 15px;
+  }
+}

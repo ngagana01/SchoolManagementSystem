@@ -1,0 +1,139 @@
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.layout-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #f6f7fc;
+  overflow-x: hidden;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.layout-main {
+  flex: 1;
+  width: calc(100% - 260px);
+  min-width: 0;
+  margin-left: 260px;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.layout-content {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 60px);
+  padding: 20px 25px 30px;
+}
+
+/* =========================
+   COMMON PAGE TITLE
+========================= */
+
+.common-page-title {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #48238d, #7147ce);
+  color: white;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.common-page-title .title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =========================
+   MOBILE OVERLAY
+========================= */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+  .layout-container {
+    display: block;
+    width: 100%;
+  }
+
+  .layout-main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .layout-content {
+    padding: 16px 20px;
+  }
+
+  .sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px !important;
+    height: 100vh;
+    min-width: 0 !important;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1100;
+    overflow-y: auto;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1050;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .layout-content {
+    padding: 12px;
+  }
+
+  .common-page-title {
+    min-height: 40px;
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .layout-content {
+    padding: 8px;
+  }
+}

@@ -1,0 +1,285 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.add-book-page,
+.add-book-page * {
+  box-sizing: border-box;
+}
+
+.add-book-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  color: #302b3b;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.add-book-page-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  margin: 0 0 25px;
+  padding: 10px 20px;
+  color: #ffffff;
+  background: linear-gradient(100deg, #41245f, #6845ca);
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.add-book-page-heading i {
+  font-size: 14px;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.add-book-content {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px 30px;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.add-book-card {
+  width: 100%;
+  max-width: 380px;
+  min-width: 0;
+  overflow: hidden;
+  background: #f6f5ff;
+  border: 1px solid #dfcaff;
+  border-radius: 13px;
+  box-shadow: 0 1px 3px rgba(91, 52, 167, 0.04);
+}
+
+.add-book-card-header {
+  padding: 10px 12px;
+  color: #ffffff;
+  background: #a586ff;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.add-book-form {
+  width: 100%;
+  padding: 18px 21px 22px;
+}
+
+.add-book-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.add-book-field.full-width {
+  margin-bottom: 12px;
+}
+
+.add-book-field label {
+  color: #38236d;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.add-book-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 12px;
+  color: #383344;
+  background: #ffffff;
+  border: 1px solid #8e7bc8;
+  border-radius: 18px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.add-book-field input:focus {
+  border-color: #7450dc;
+  box-shadow: 0 0 0 2px rgba(116, 80, 220, 0.12);
+}
+
+.add-book-field input::placeholder {
+  color: #aaa4b5;
+  font-size: 11px;
+}
+
+/* =========================================
+   TWO-COLUMN FORM GRID
+========================================= */
+
+.add-book-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* =========================================
+   VALIDATION ERROR
+========================================= */
+
+.add-book-error {
+  color: #d52e46;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.add-book-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.add-book-submit-btn {
+  min-width: 85px;
+  min-height: 32px;
+  padding: 5px 20px;
+  color: #ffffff;
+  background: #536fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.add-book-submit-btn:hover {
+  background: #3d58e8;
+}
+
+/* =========================================
+   INFO MESSAGE
+========================================= */
+
+.add-book-info-message {
+  margin-top: 15px;
+  padding: 10px;
+  color: #51417b;
+  background: #eee8ff;
+  border: 1px solid #dfd2ff;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.add-book-back-btn {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px;
+  color: #6244b3;
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.add-book-back-btn:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .add-book-page-heading {
+    min-height: 40px;
+    margin-bottom: 22px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .add-book-card {
+    max-width: 400px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .add-book-page-heading {
+    margin-bottom: 20px;
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .add-book-content {
+    padding: 0 4px 20px;
+  }
+
+  .add-book-card {
+    max-width: 100%;
+    border-radius: 10px;
+  }
+
+  .add-book-card-header {
+    padding: 9px 10px;
+    font-size: 15px;
+  }
+
+  .add-book-form {
+    padding: 16px;
+  }
+
+  .add-book-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 9px;
+  }
+
+  .add-book-field input {
+    min-height: 34px;
+    padding: 6px 9px;
+  }
+
+  .add-book-submit-btn {
+    min-height: 34px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .add-book-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-book-field.full-width {
+    margin-bottom: 10px;
+  }
+}

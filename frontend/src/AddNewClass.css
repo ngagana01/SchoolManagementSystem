@@ -1,0 +1,339 @@
+
+/* =========================
+   MAIN PAGE
+========================= */
+
+.add-class-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  background: #f5f4f9;
+}
+/* =========================
+   PAGE TITLE
+========================= */
+
+.student-page-title {
+  width: 100%;
+  min-height: 45px;
+  background: #5d35c4;
+  color: white;
+
+  display: flex;
+  align-items: center;
+
+  padding: 10px 20px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.student-page-title-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.student-title-slash {
+  opacity: 0.7;
+}
+
+.main-content {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+
+/* =========================
+   PAGE HEADING
+========================= */
+
+.student-page-title {
+  width: 100%;
+  min-height: 45px;
+  background: #5d35c4;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.student-page-title-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.student-title-slash {
+  opacity: 0.7;
+}
+
+/* =========================
+   FORM AREA
+========================= */
+
+.form-area {
+  width: 100%;
+  min-height: calc(100vh - 118px);
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 25px 20px 40px;
+  box-sizing: border-box;
+}
+
+/* =========================
+   FORM CARD
+========================= */
+
+.add-class-card {
+  width: 100%;
+  max-width: 450px;
+
+  background: #f8f7ff;
+  border: 1px solid #cdbaff;
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  box-shadow: 0 3px 10px rgba(90, 50, 150, 0.05);
+}
+
+.form-card-header {
+  min-height: 40px;
+
+  background: linear-gradient(
+    90deg,
+    #9b7bf0,
+    #aa87fa
+  );
+
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.add-class-form {
+  width: 100%;
+  padding: 20px 35px 25px;
+  box-sizing: border-box;
+}
+
+.add-class-form .mb-4 {
+  margin-bottom: 16px !important;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+
+  color: #47238e;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-label span {
+  color: #ff4040;
+}
+
+.form-label small {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* Inputs */
+
+.custom-input {
+  width: 100%;
+  height: 38px !important;
+
+  border: 1px solid #7661bc !important;
+  border-radius: 18px !important;
+
+  background-color: white !important;
+
+  font-size: 13px !important;
+  padding: 5px 12px !important;
+
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+.custom-input:focus {
+  border-color: #6842c8 !important;
+
+  box-shadow: 0 0 0 3px rgba(
+    104,
+    66,
+    200,
+    0.10
+  ) !important;
+}
+
+select.custom-input {
+  cursor: pointer;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.form-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.reset-btn,
+.add-btn {
+  min-width: 90px;
+  height: 36px;
+
+  border-radius: 7px;
+
+  color: white !important;
+  font-size: 13px;
+  font-weight: 600;
+
+  border: none !important;
+}
+
+.reset-btn {
+  background: #ff8b2d !important;
+}
+
+.reset-btn:hover {
+  background: #ed7920 !important;
+}
+
+.add-btn {
+  background: #526ef0 !important;
+}
+
+.add-btn:hover {
+  background: #405de0 !important;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+  .form-area {
+    padding: 25px 15px 35px;
+  }
+
+  .add-class-card {
+    max-width: 420px;
+  }
+
+  .add-class-form {
+    padding: 20px 30px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .student-page-title {
+    padding: 10px 12px;
+    min-height: 42px;
+  }
+
+  .student-page-title-left {
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  .form-area {
+    padding: 20px 10px 30px;
+    min-height: auto;
+  }
+
+  .add-class-card {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+  }
+
+  .form-card-header {
+    font-size: 15px;
+  }
+
+  .add-class-form {
+    padding: 20px;
+  }
+
+  .custom-input {
+    height: 42px !important;
+    font-size: 16px !important;
+  }
+
+  .form-label {
+    font-size: 12px;
+  }
+
+  .form-buttons {
+    gap: 12px;
+  }
+
+  .reset-btn,
+  .add-btn {
+    min-width: 100px;
+    height: 40px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 380px) {
+
+  .form-area {
+    padding: 15px 8px 25px;
+  }
+
+  .add-class-form {
+    padding: 16px;
+  }
+
+  .student-page-title-left {
+    font-size: 11px;
+  }
+
+  .form-buttons {
+    gap: 10px;
+  }
+
+  .reset-btn,
+  .add-btn {
+    flex: 1;
+    min-width: 0;
+  }
+}

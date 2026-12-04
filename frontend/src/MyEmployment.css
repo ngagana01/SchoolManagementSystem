@@ -1,0 +1,210 @@
+.my-employment-page {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 25px;
+  font-family: Arial, sans-serif;
+}
+
+.employment-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 25px;
+  margin-top: 22px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+.employment-photo {
+  width: 105px;
+  height: 105px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eee8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6845ca;
+  font-size: 55px;
+}
+
+.employment-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.employment-profile-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.employment-profile-info h2 {
+  margin: 0 0 7px;
+  color: #34234f;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.employment-profile-info p {
+  margin: 0 0 8px;
+  color: #6845ca;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.employment-id {
+  color: #777;
+  font-size: 13px;
+}
+
+.employment-status {
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.employment-status.active {
+  background: #e5f7eb;
+  color: #218447;
+}
+
+.employment-status.inactive {
+  background: #fdeaea;
+  color: #c0392b;
+}
+
+.employment-section {
+  margin-top: 25px;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+.employment-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eee;
+  color: #49306f;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.employment-section h3 i {
+  color: #6845ca;
+  font-size: 21px;
+}
+
+.employment-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 25px;
+}
+
+.employment-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 15px 5px;
+  border-bottom: 1px solid #f0edf5;
+}
+
+.employment-detail-item span {
+  color: #777;
+  font-size: 13px;
+}
+
+.employment-detail-item strong {
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.employment-message,
+.employment-error {
+  margin-top: 25px;
+  padding: 35px 20px;
+  text-align: center;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.employment-message p {
+  margin-top: 12px;
+  color: #666;
+}
+
+.employment-error {
+  color: #b42318;
+}
+
+.employment-error i {
+  font-size: 30px;
+}
+
+.employment-error p {
+  margin: 10px 0 15px;
+}
+
+.employment-retry-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 9px 20px;
+  background: #6845ca;
+  color: #fff;
+  cursor: pointer;
+}
+
+.employment-retry-btn:hover {
+  background: #5232a8;
+}
+
+@media (max-width: 768px) {
+  .employment-profile-card {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .employment-photo {
+    width: 80px;
+    height: 80px;
+    font-size: 42px;
+  }
+
+  .employment-profile-info h2 {
+    font-size: 19px;
+  }
+
+  .employment-status {
+    margin-left: 95px;
+  }
+
+  .employment-section {
+    padding: 18px;
+  }
+
+  .employment-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .employment-profile-card {
+    align-items: flex-start;
+  }
+
+  .employment-status {
+    margin-left: 0;
+  }
+}

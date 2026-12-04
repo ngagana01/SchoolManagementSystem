@@ -1,0 +1,425 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.view-attendance-page,
+.view-attendance-page * {
+  box-sizing: border-box;
+}
+
+.view-attendance-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+}
+
+/* =========================================
+   PAGE HEADING - ORIGINAL DESIGN
+========================================= */
+
+.view-attendance-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  margin-bottom: 15px;
+  padding: 10px 20px;
+  color: #fff;
+  background: linear-gradient(90deg, #5736b6, #704bd4);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.view-attendance-heading strong {
+  font-weight: 600;
+}
+
+/* =========================================
+   FILTER CARD
+========================================= */
+
+.view-attendance-filter-card {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 20px;
+  padding: 0 0 15px;
+  background: #fff;
+  border-radius: 7px;
+}
+
+/* =========================================
+   VIEW TABS
+========================================= */
+
+.attendance-view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 15px;
+}
+
+.attendance-view-tabs button {
+  min-width: 78px;
+  padding: 9px 15px;
+  border: none;
+  color: #fff;
+  background: #9b7be8;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.attendance-view-tabs button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.attendance-view-tabs button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.attendance-view-tabs button.active {
+  background: #5635b7;
+}
+
+/* =========================================
+   FILTER FORM
+========================================= */
+
+.view-attendance-filter-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 18px;
+  align-items: end;
+  padding: 0 15px;
+}
+
+.view-attendance-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.view-attendance-field label {
+  color: #555;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.view-attendance-field input,
+.view-attendance-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid #d9d5e2;
+  border-radius: 4px;
+  background: #fff;
+  color: #444;
+  outline: none;
+  font-size: 11px;
+}
+
+.view-attendance-field input:focus,
+.view-attendance-field select:focus {
+  border-color: #7954d8;
+  box-shadow: 0 0 0 2px rgba(121, 84, 216, 0.1);
+}
+
+/* =========================================
+   FILTER BUTTONS
+========================================= */
+
+.view-attendance-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.view-attendance-submit,
+.view-attendance-reset {
+  padding: 9px 17px;
+  border: none;
+  border-radius: 3px;
+  color: white;
+  background: #1598ed;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.view-attendance-submit:hover {
+  background: #087dcb;
+}
+
+.view-attendance-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.view-attendance-reset {
+  background: #777;
+}
+
+.view-attendance-reset:hover {
+  background: #555;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.view-attendance-error {
+  margin-bottom: 15px;
+  padding: 11px 14px;
+  border-radius: 5px;
+  background: #ffeded;
+  color: #a52828;
+  font-size: 12px;
+}
+
+/* =========================================
+   ATTENDANCE REPORT SECTION
+========================================= */
+
+.attendance-report-section {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 22px;
+}
+
+.attendance-report-section h3 {
+  margin: 0 0 10px 3px;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* =========================================
+   REPORT SEARCH
+========================================= */
+
+.attendance-report-search {
+  position: relative;
+  width: 180px;
+  max-width: 100%;
+  margin: 0 5px 10px auto;
+}
+
+.attendance-report-search input {
+  width: 100%;
+  min-width: 0;
+  height: 31px;
+  padding: 6px 29px 6px 9px;
+  border: 1px solid #dedbe6;
+  border-radius: 4px;
+  outline: none;
+  font-size: 10px;
+}
+
+.attendance-report-search input:focus {
+  border-color: #7650db;
+}
+
+.attendance-report-search i {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  color: #555;
+  font-size: 11px;
+}
+
+/* =========================================
+   REPORT TABLE
+========================================= */
+
+.attendance-report-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  border-radius: 7px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.17);
+}
+
+.attendance-report-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.attendance-report-table thead {
+  background: #f0f3fc;
+}
+
+.attendance-report-table th {
+  padding: 11px 12px;
+  color: #493c85;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.attendance-report-table td {
+  padding: 9px 12px;
+  color: #444;
+  border-bottom: 1px solid #f0eef4;
+  white-space: nowrap;
+}
+
+.attendance-report-table tbody tr:hover {
+  background: #faf9ff;
+}
+
+.attendance-report-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.attendance-report-empty {
+  padding: 25px !important;
+  color: #888 !important;
+  text-align: center;
+}
+
+/* =========================================
+   ATTENDANCE STATUS
+========================================= */
+
+.attendance-report-status {
+  display: inline-block;
+  min-width: 55px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.attendance-report-status.status-present {
+  color: #147442;
+  background: #e1f7e9;
+}
+
+.attendance-report-status.status-absent {
+  color: #b32a36;
+  background: #ffebed;
+}
+
+.attendance-report-status.status-leave {
+  color: #986700;
+  background: #fff3d1;
+}
+
+/* =========================================
+   REPORT COUNT
+========================================= */
+
+.attendance-report-count {
+  padding: 8px 5px;
+  color: #777;
+  text-align: right;
+  font-size: 10px;
+}
+
+/* =========================================
+   MONTHLY REPORT
+========================================= */
+
+.monthly-report-section {
+  width: 100%;
+  min-width: 0;
+  margin-top: 20px;
+}
+
+.monthly-report-table th,
+.monthly-report-table td {
+  text-align: center;
+}
+
+.monthly-report-table th:first-child,
+.monthly-report-table td:first-child {
+  text-align: left;
+  padding-left: 14%;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .view-attendance-filter-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .view-attendance-heading {
+    padding: 10px 15px;
+  }
+
+  .view-attendance-filter-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .view-attendance-filter-card {
+    padding-bottom: 12px;
+  }
+
+  .attendance-report-search {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .view-attendance-heading {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .view-attendance-filter-form {
+    grid-template-columns: 1fr;
+    padding: 0 12px;
+  }
+
+  .attendance-view-tabs button {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 10px;
+  }
+
+  .view-attendance-filter-buttons {
+    width: 100%;
+  }
+
+  .view-attendance-submit,
+  .view-attendance-reset {
+    flex: 1;
+  }
+
+  .attendance-report-section h3 {
+    font-size: 14px;
+  }
+
+  .monthly-report-table th:first-child,
+  .monthly-report-table td:first-child {
+    padding-left: 12px;
+  }
+}

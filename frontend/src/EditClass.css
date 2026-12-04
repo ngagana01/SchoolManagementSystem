@@ -1,0 +1,275 @@
+/* =========================
+   PAGE
+========================= */
+
+.edit-class-page {
+  min-height: 100vh;
+  background: #f5f4f9;
+  display: flex;
+}
+
+
+
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+  padding: 10px 25px 0;
+}
+
+.breadcrumb {
+  height: 38px;
+
+  background: linear-gradient(
+    90deg,
+    #45228c,
+    #7046cf
+  );
+
+  border-radius: 3px;
+
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 15px;
+
+  font-size: 15px;
+}
+
+.breadcrumb span {
+  font-weight: 500;
+}
+
+.breadcrumb strong {
+  font-weight: 600;
+}
+
+.breadcrumb i {
+  font-size: 13px;
+}
+
+
+/* =========================
+   FORM AREA
+========================= */
+
+.form-area {
+  min-height: calc(100vh - 118px);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: flex-start;
+
+  padding-top: 25px;
+}
+
+
+/* =========================
+   EDIT CARD
+========================= */
+
+.edit-class-card {
+  width: 360px;
+
+  background: #f8f7ff;
+
+  border: 1px solid #cdbaff;
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 3px 10px rgba(
+      90,
+      50,
+      150,
+      0.05
+    );
+}
+
+
+/* =========================
+   CARD HEADER
+========================= */
+
+.form-card-header {
+  height: 35px;
+
+  background: linear-gradient(
+    90deg,
+    #9b7bf0,
+    #aa87fa
+  );
+
+  color: #ffffff;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 17px;
+
+  font-weight: 600;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.edit-class-form {
+  padding: 15px 25px 20px;
+}
+
+.form-label {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #47238e;
+
+  font-size: 10px;
+
+  font-weight: 600;
+}
+
+.form-label span {
+  color: #ff4040;
+}
+
+.form-label small {
+  font-size: 9px;
+
+  font-weight: 500;
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+.custom-input {
+  height: 32px !important;
+
+  border: 1px solid #7661bc !important;
+
+  border-radius: 18px !important;
+
+  background-color: #ffffff !important;
+
+  font-size: 11px !important;
+
+  padding-left: 12px !important;
+
+  box-shadow: none !important;
+}
+
+.custom-input:focus {
+  border-color: #6842c8 !important;
+
+  box-shadow:
+    0 0 0 2px
+    rgba(104, 66, 200, 0.08) !important;
+}
+
+select.custom-input {
+  cursor: pointer;
+}
+
+
+/* =========================
+   UPDATE BUTTON
+========================= */
+
+.form-buttons {
+  display: flex;
+
+  justify-content: center;
+
+  margin-top: 5px;
+}
+
+.update-btn {
+  min-width: 84px;
+
+  height: 32px;
+
+  border-radius: 7px;
+
+  background: #526ef0 !important;
+
+  color: #ffffff !important;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  border: none !important;
+}
+
+.update-btn:hover {
+  background: #405de0 !important;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    width: 200px;
+  }
+
+  .main-content {
+    margin-left: 200px;
+
+    width: calc(100% - 200px);
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .sidebar {
+    position: relative;
+
+    width: 100%;
+
+    min-height: auto;
+  }
+
+  .main-content {
+    margin-left: 0;
+
+    width: 100%;
+  }
+
+  .edit-class-page {
+    display: block;
+  }
+
+  .form-area {
+    padding: 25px 15px;
+  }
+
+  .edit-class-card {
+    width: 100%;
+
+    max-width: 360px;
+  }
+
+}

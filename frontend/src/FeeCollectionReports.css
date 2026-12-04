@@ -1,0 +1,458 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.fee-reports-page,
+.fee-reports-page * {
+  box-sizing: border-box;
+}
+
+.fee-reports-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #252238;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.fee-reports-page .fee-reports-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  margin-bottom: 15px;
+  padding: 10px 20px;
+  color: #fff;
+  background: linear-gradient(90deg, #432568, #704bd4);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fee-reports-page .fee-reports-heading i {
+  color: #fff;
+}
+
+/* =========================================
+   PAGE TITLE AND DESCRIPTION
+========================================= */
+
+.fee-reports-page h3 {
+  color: #252238;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.fee-reports-page > .d-flex p {
+  color: #777 !important;
+  font-size: 14px;
+}
+
+.fee-reports-page > .d-flex > .btn-success {
+  padding: 10px 18px;
+  background: #198754;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.fee-reports-page .card {
+  min-width: 0;
+  border: none !important;
+  border-radius: 9px !important;
+  box-shadow: 0 2px 7px rgba(50, 40, 80, 0.09) !important;
+}
+
+.fee-reports-page .card-body {
+  min-width: 0;
+  padding: 20px;
+}
+
+.fee-reports-page .card-body p {
+  color: #777 !important;
+  font-size: 14px;
+}
+
+.fee-reports-page .card-body h4 {
+  overflow-wrap: anywhere;
+  font-size: 23px;
+  font-weight: 700;
+  color: #252238;
+}
+
+.fee-reports-page .card-body .text-success {
+  color: #07945c !important;
+}
+
+.fee-reports-page .card-body .text-danger {
+  color: #ed3348 !important;
+}
+
+.fee-reports-page .card-body .text-warning {
+  color: #efa900 !important;
+}
+
+/* Summary icons */
+
+.fee-reports-page .rounded-circle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+}
+
+.fee-reports-page .bg-primary.bg-opacity-10 {
+  background: #e7f0ff !important;
+}
+
+.fee-reports-page .bg-success.bg-opacity-10 {
+  background: #e5f5ed !important;
+}
+
+.fee-reports-page .bg-danger.bg-opacity-10 {
+  background: #fdebed !important;
+}
+
+.fee-reports-page .bg-warning.bg-opacity-10 {
+  background: #fff6df !important;
+}
+
+/* =========================================
+   FILTER CARD
+========================================= */
+
+.fee-reports-page .card-header {
+  padding: 17px 20px !important;
+  background: #fff !important;
+  border-bottom: 1px solid #e6e2ef !important;
+}
+
+.fee-reports-page .card-header h5 {
+  margin: 0;
+  color: #30264d;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.fee-reports-page .card-header h5 i {
+  color: #5938b5;
+}
+
+/* =========================================
+   FILTER LABELS
+========================================= */
+
+.fee-reports-page .form-label {
+  margin-bottom: 7px;
+  color: #5538a9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   FILTER INPUTS
+========================================= */
+
+.fee-reports-page .form-control,
+.fee-reports-page .form-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  color: #333;
+  background-color: #fff;
+  border: 1px solid #dce0e8;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.fee-reports-page .form-control:focus,
+.fee-reports-page .form-select:focus {
+  border-color: #7650db;
+  box-shadow: 0 0 0 3px rgba(118, 80, 219, 0.10);
+}
+
+/* =========================================
+   FILTER BUTTONS
+========================================= */
+
+.fee-reports-page .btn-primary {
+  padding: 10px 18px;
+  color: #fff;
+  background: #1677f9;
+  border-color: #1677f9;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fee-reports-page .btn-primary:hover {
+  background: #075ed0;
+  border-color: #075ed0;
+}
+
+.fee-reports-page .btn-outline-secondary {
+  padding: 10px 18px;
+  color: #555;
+  background: #fff;
+  border: 1px solid #adb5bd;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.fee-reports-page .btn-outline-secondary:hover {
+  color: #333;
+  background: #f2f3f5;
+}
+
+/* =========================================
+   REPORT TABLE HEADING
+========================================= */
+
+.fee-reports-page .badge.bg-primary {
+  padding: 6px 12px;
+  background: #1677f9 !important;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   MAIN TABLE
+========================================= */
+
+.fee-reports-page .table-responsive {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.fee-reports-page .table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.fee-reports-page .table thead th {
+  padding: 13px 10px;
+  color: #222;
+  background: #f1f3f5 !important;
+  border-bottom: 1px solid #dce0e8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fee-reports-page .table tbody td {
+  padding: 13px 10px;
+  color: #333;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.fee-reports-page .table-hover tbody tr:hover {
+  background: #f8faff;
+}
+
+.fee-reports-page .table .text-success {
+  color: #07945c !important;
+}
+
+.fee-reports-page .table .text-danger {
+  color: #ed3348 !important;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.fee-reports-page .table .badge {
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fee-reports-page .table .bg-success {
+  background: #dff5e8 !important;
+  color: #087443 !important;
+}
+
+.fee-reports-page .table .bg-warning {
+  background: #fff0bd !important;
+  color: #805500 !important;
+}
+
+.fee-reports-page .table .bg-danger {
+  background: #fde8e8 !important;
+  color: #b42318 !important;
+}
+
+/* =========================================
+   VIEW BUTTON
+========================================= */
+
+.fee-reports-page .btn-outline-primary {
+  padding: 6px 12px;
+  color: #1677f9;
+  background: #fff;
+  border: 1px solid #1677f9;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.fee-reports-page .btn-outline-primary:hover {
+  color: #fff;
+  background: #1677f9;
+}
+
+/* =========================================
+   EXPANDED FEE BREAKDOWN
+========================================= */
+
+.fee-reports-page .table .bg-light {
+  background: #f8f6ff !important;
+}
+
+.fee-reports-page .table .table-bordered {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e3def0;
+}
+
+.fee-reports-page .table .table-bordered th {
+  background: #eee9fb !important;
+}
+
+.fee-reports-page .table .table-bordered td,
+.fee-reports-page .table .table-bordered th {
+  padding: 10px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   LOADING AND EMPTY STATES
+========================================= */
+
+.fee-reports-page .spinner-border {
+  color: #5938b5 !important;
+}
+
+.fee-reports-page .alert-danger {
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+  .fee-reports-page h3 {
+    font-size: 24px;
+  }
+
+  .fee-reports-page .card-body {
+    padding: 17px;
+  }
+
+  .fee-reports-page .card-header {
+    padding: 15px !important;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .fee-reports-page .fee-reports-heading {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .fee-reports-page h3 {
+    font-size: 22px;
+  }
+
+  .fee-reports-page > .d-flex {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .fee-reports-page > .d-flex > .btn-success {
+    width: 100%;
+  }
+
+  .fee-reports-page .card-body {
+    padding: 14px;
+  }
+
+  .fee-reports-page .rounded-circle {
+    width: 52px;
+    height: 52px;
+  }
+
+  .fee-reports-page .table {
+    min-width: 850px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .fee-reports-page .fee-reports-heading {
+    margin-bottom: 12px;
+    padding: 10px;
+  }
+
+  .fee-reports-page h3 {
+    font-size: 20px;
+  }
+
+  .fee-reports-page .card-body {
+    padding: 12px;
+  }
+
+  .fee-reports-page .card-header {
+    padding: 13px !important;
+  }
+
+  .fee-reports-page .card-header h5 {
+    font-size: 15px;
+  }
+
+  .fee-reports-page .rounded-circle {
+    width: 45px;
+    height: 45px;
+  }
+
+  .fee-reports-page .table {
+    min-width: 800px;
+  }
+
+  .fee-reports-page .btn-primary,
+  .fee-reports-page .btn-outline-secondary {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

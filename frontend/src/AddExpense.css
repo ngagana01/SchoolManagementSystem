@@ -1,0 +1,106 @@
+
+.add-expense-page {
+  padding: 20px;
+}
+
+.expense-form-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 25px;
+  margin-top: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+.expense-form-heading {
+  border-bottom: 1px solid #eeeeee;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+}
+
+.expense-form-heading h4 {
+  color: #4b287d;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.expense-form-heading p {
+  color: #777777;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.expense-form-card label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #333333;
+}
+
+.expense-form-card .form-control,
+.expense-form-card .form-select {
+  min-height: 43px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.expense-form-card textarea.form-control {
+  min-height: 90px;
+}
+
+.expense-form-card .form-control:focus,
+.expense-form-card .form-select:focus {
+  border-color: #7146d2;
+  box-shadow: 0 0 0 0.15rem rgba(113, 70, 210, 0.12);
+}
+
+.expense-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.expense-save-btn {
+  background: #5d35c4;
+  color: #ffffff;
+  padding: 10px 25px;
+  border-radius: 6px;
+}
+
+.expense-save-btn:hover {
+  background: #4b287d;
+  color: #ffffff;
+}
+
+.expense-save-btn:disabled {
+  opacity: 0.7;
+}
+
+.expense-cancel-btn {
+  background: #eeeeee;
+  color: #333333;
+  padding: 10px 25px;
+  border-radius: 6px;
+}
+
+.expense-cancel-btn:hover {
+  background: #dddddd;
+}
+
+@media (max-width: 576px) {
+  .add-expense-page {
+    padding: 12px;
+  }
+
+  .expense-form-card {
+    padding: 16px;
+  }
+
+  .expense-form-actions {
+    flex-direction: column;
+  }
+
+  .expense-form-actions button {
+    width: 100%;
+  }
+}

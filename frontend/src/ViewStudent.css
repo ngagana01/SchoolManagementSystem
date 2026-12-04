@@ -1,0 +1,572 @@
+/* ==========================================
+   PAGE
+========================================== */
+
+.view-student-page {
+  width: 100%;
+  padding: 18px 20px 45px;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ==========================================
+   PAGE TITLE
+========================================== */
+
+.student-page-title {
+  width: 100%;
+  min-height: 43px;
+
+  background: linear-gradient(
+    90deg,
+    #45267e 0%,
+    #7049cf 100%
+  );
+
+  border-radius: 3px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 16px;
+  box-sizing: border-box;
+
+  color: #fff;
+
+  margin-bottom: 18px;
+}
+
+.student-page-title-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  font-size: 15px;
+}
+
+.student-page-title-left i {
+  font-size: 16px;
+}
+
+.student-page-title-left strong {
+  font-weight: 600;
+}
+
+.student-title-slash {
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   MAIN TWO COLUMN LAYOUT
+========================================== */
+
+.student-details-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.45fr)
+    minmax(300px, 0.95fr);
+
+  gap: 18px;
+
+  align-items: start;
+}
+
+
+/* ==========================================
+   PROFILE CARD
+========================================== */
+
+.student-profile-card {
+  position: relative;
+
+  background: #fff;
+
+  border: 1px solid #e3dff1;
+
+  border-radius: 14px;
+
+  overflow: hidden;
+
+  min-height: 500px;
+}
+
+.student-profile-header {
+  height: 78px;
+
+  background: linear-gradient(
+    90deg,
+    #936eff,
+    #ae8cff
+  );
+}
+
+
+/* ==========================================
+   STUDENT PROFILE
+========================================== */
+
+.student-profile-summary {
+  min-height: 60px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 0 24px;
+
+  margin-top: -35px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.student-avatar-circle {
+  width: 78px;
+  height: 78px;
+
+  flex: 0 0 78px;
+
+  border-radius: 50%;
+
+  background: #0795dd;
+
+  border: 5px solid #fff;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 1px 3px
+    rgba(0, 0, 0, 0.1);
+
+  color: #fff;
+}
+
+.student-avatar-circle i {
+  font-size: 48px;
+}
+
+.student-name-area {
+  padding-top: 31px;
+}
+
+.student-name-area h3 {
+  margin: 6px 0 6px;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #303030;
+}
+
+.student-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  flex-wrap: wrap;
+  margin-top:4px;
+  
+}
+
+.student-tags span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 19px;
+
+  padding: 2px 10px;
+
+  border-radius: 3px;
+
+  font-size: 10px;
+}
+
+.student-tag {
+  background: #c9f7d5;
+  color: #279553;
+}
+
+.class-tag {
+  background: #eff7e8;
+  color: #6b8d57;
+}
+
+.year-tag {
+  background: #d2fce0;
+  color: #19884d;
+}
+
+
+/* ==========================================
+   INFORMATION AREA
+========================================== */
+
+.student-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 14px;
+
+  padding: 22px 22px 0;
+}
+
+.student-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 14px;
+
+  padding: 14px 22px 25px;
+}
+
+.student-info-box {
+  border: 1px solid #e5dff4;
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  background: #faf9ff;
+}
+
+.student-info-row {
+  min-height: 38px;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(115px, 42%)
+    1fr;
+
+  align-items: center;
+
+  padding: 5px 14px;
+
+  border-bottom: 1px solid #ebe7f3;
+
+  box-sizing: border-box;
+
+  font-size: 11px;
+}
+
+.student-info-row.no-border {
+  border-bottom: none;
+}
+
+.info-label {
+  color: #6845c4;
+
+  font-weight: 600;
+
+  padding-right: 8px;
+}
+
+.info-value {
+  color: #424242;
+
+  overflow-wrap: anywhere;
+}
+
+.multiline-row {
+  align-items: start;
+
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.small-info-box {
+  align-self: start;
+}
+
+
+/* ==========================================
+   ATTENDANCE CARD
+========================================== */
+
+.attendance-card {
+  background: #fff;
+
+  border: 1px solid #ece9f2;
+
+  border-radius: 9px;
+
+  padding: 18px 17px 22px;
+
+  min-height: 315px;
+}
+
+.attendance-title {
+  color: #7b27a5;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  margin-bottom: 3px;
+}
+
+.attendance-period {
+  color: #a3a0a6;
+
+  font-size: 10px;
+
+  margin-bottom: 20px;
+}
+
+.attendance-content {
+  display: grid;
+
+  grid-template-columns:
+    minmax(100px, 0.8fr)
+    minmax(155px, 1.2fr);
+
+  gap: 15px;
+
+  align-items: center;
+}
+
+
+/* ==========================================
+   ATTENDANCE LEFT STATS
+========================================== */
+
+.attendance-stats {
+  display: flex;
+  flex-direction: column;
+
+  gap: 19px;
+}
+
+.attendance-stat {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.attendance-stat-icon {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+
+  font-size: 16px;
+}
+
+.attendance-stat > div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.attendance-stat span {
+  color: #999;
+
+  font-size: 10px;
+}
+
+.attendance-stat strong {
+  color: #363636;
+
+  font-size: 12px;
+}
+
+.attendance-stat.present
+  .attendance-stat-icon {
+  background: #44c47b;
+}
+
+.attendance-stat.absent
+  .attendance-stat-icon {
+  background: #ff5e58;
+}
+
+.attendance-stat.leave
+  .attendance-stat-icon {
+  background: #ff9d29;
+}
+
+
+/* ==========================================
+   ATTENDANCE CHART
+========================================== */
+
+.attendance-chart-area {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+}
+
+.attendance-legend {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  margin-bottom: 8px;
+
+  font-size: 9px;
+
+  color: #555;
+}
+
+.attendance-legend > div {
+  min-width: 72px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+
+  display: inline-block;
+
+  border-radius: 50%;
+}
+
+.present-dot {
+  background: #42bb78;
+}
+
+.absent-dot {
+  background: #ef4e2c;
+}
+
+.leave-dot {
+  background: #ff9900;
+}
+
+
+/* ==========================================
+   CSS PIE CHART
+========================================== */
+
+.attendance-pie {
+  width: 135px;
+  height: 135px;
+
+  border-radius: 50%;
+
+  position: relative;
+
+  background:
+    conic-gradient(
+      #40b979 0 var(--present),
+      #ef512e var(--present)
+        var(--absentEnd),
+      #ff9d00 var(--absentEnd)
+        100%
+    );
+
+  flex-shrink: 0;
+}
+
+.attendance-pie span {
+  position: absolute;
+
+  font-size: 9px;
+  color: #fff;
+
+  font-weight: 500;
+}
+
+.pie-present {
+  left: 30px;
+  top: 74px;
+}
+
+.pie-absent {
+  right: 22px;
+  top: 34px;
+}
+
+.pie-leave {
+  right: 22px;
+  bottom: 30px;
+}
+
+
+/* ==========================================
+   LOADING
+========================================== */
+
+.student-loading {
+  padding: 40px;
+
+  text-align: center;
+
+  font-size: 16px;
+
+  color: #6240be;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+  .student-details-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .view-student-page {
+    padding: 12px;
+  }
+
+  .student-info-grid,
+  .student-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-profile-summary {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .student-info-grid {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .student-bottom-grid {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .attendance-content {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-legend {
+    align-items: center;
+  }
+
+  .attendance-legend > div {
+    min-width: 90px;
+  }
+}

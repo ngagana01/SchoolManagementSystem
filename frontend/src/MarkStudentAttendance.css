@@ -1,0 +1,449 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.mark-student-attendance-page,
+.mark-student-attendance-page * {
+  box-sizing: border-box;
+}
+
+.mark-student-attendance-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+}
+
+/* =========================================
+   PAGE HEADING - ORIGINAL DESIGN
+========================================= */
+
+.mark-student-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  margin-bottom: 15px;
+  padding: 10px 20px;
+  color: white;
+  background: linear-gradient(90deg, #5736b6, #704bd4);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.mark-student-heading strong {
+  font-weight: 600;
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.mark-student-card {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 12px 12px;
+  background: white;
+  border: 1px solid #e5e0ef;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(75, 47, 130, 0.05);
+}
+
+/* =========================================
+   TITLE AND DATE
+========================================= */
+
+.mark-student-title-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.mark-student-title-row h2 {
+  margin: 0;
+  color: #86249a;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.mark-student-title-row span {
+  color: #555;
+  font-size: 11px;
+}
+
+.mark-student-class-info {
+  margin-bottom: 10px;
+  color: #5736b6;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================
+   ATTENDANCE LEGEND
+========================================= */
+
+.mark-student-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.mark-student-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+}
+
+.mark-student-legend b {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  color: white;
+  font-size: 8px;
+}
+
+.student-legend-p {
+  background: #16b879;
+}
+
+.student-legend-l {
+  background: #e9bd24;
+}
+
+.student-legend-a {
+  background: #ed3948;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.mark-student-alert {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.mark-student-alert.error {
+  color: #9d2727;
+  background: #ffeded;
+}
+
+.mark-student-alert.success {
+  color: #176a38;
+  background: #e8f8ee;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.mark-student-search {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.mark-student-search input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 8px 35px 8px 12px;
+  border: 1px solid #dcd8e5;
+  border-radius: 4px;
+  outline: none;
+  font-size: 12px;
+}
+
+.mark-student-search input:focus {
+  border-color: #7650db;
+  box-shadow: 0 0 0 2px rgba(118, 80, 219, 0.08);
+}
+
+.mark-student-search i {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  color: #777;
+  font-size: 13px;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.mark-student-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mark-student-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.mark-student-table thead {
+  background: #f2edfc;
+}
+
+.mark-student-table th {
+  height: 38px;
+  padding: 10px 12px;
+  color: #343044;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mark-student-table td {
+  height: 42px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #eeeaf2;
+  color: #555;
+  white-space: nowrap;
+}
+
+.mark-student-table tbody tr:hover {
+  background: #faf9fd;
+}
+
+.mark-student-empty {
+  padding: 25px !important;
+  text-align: center;
+  color: #888 !important;
+}
+
+/* =========================================
+   STATUS BUTTONS
+========================================= */
+
+.mark-student-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.student-status-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  background: white;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.student-status-btn.present {
+  color: #12a875;
+}
+
+.student-status-btn.leave {
+  color: #c69b00;
+}
+
+.student-status-btn.absent {
+  color: #e32f42;
+}
+
+.student-status-btn.present.selected {
+  color: white;
+  background: #16b879;
+  border-color: #16b879;
+}
+
+.student-status-btn.leave.selected {
+  color: white;
+  background: #e2b71c;
+  border-color: #e2b71c;
+}
+
+.student-status-btn.absent.selected {
+  color: white;
+  background: #ed3948;
+  border-color: #ed3948;
+}
+
+.student-status-btn:hover {
+  transform: scale(1.08);
+}
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.mark-student-save-btn {
+  padding: 5px 9px;
+  border: none;
+  border-radius: 3px;
+  background: #5575ff;
+  color: white;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mark-student-save-btn:hover {
+  background: #365cf0;
+}
+
+.mark-student-save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mark-student-saved {
+  color: #15945b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.mark-student-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+  padding: 12px 5px 2px;
+  color: #666;
+  font-size: 11px;
+}
+
+.mark-student-rows {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mark-student-rows select {
+  min-height: 27px;
+  padding: 4px 6px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  background: white;
+  font-size: 11px;
+}
+
+.mark-student-pagination button {
+  width: 25px;
+  height: 25px;
+  border: none;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+}
+
+.mark-student-pagination button:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   NO DATA
+========================================= */
+
+.mark-student-no-data {
+  width: 100%;
+  max-width: 430px;
+  margin: 40px auto;
+  padding: 30px 20px;
+  border: 1px solid #dfd0ff;
+  border-radius: 10px;
+  background: white;
+  text-align: center;
+}
+
+.mark-student-no-data h3 {
+  color: #5638ac;
+  font-size: 18px;
+}
+
+.mark-student-no-data p {
+  color: #777;
+  font-size: 13px;
+}
+
+.mark-student-no-data button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #5575ff;
+  color: white;
+  cursor: pointer;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .mark-student-card {
+    padding: 14px 8px;
+  }
+
+  .mark-student-title-row {
+    gap: 8px;
+  }
+
+  .mark-student-pagination {
+    justify-content: center;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .mark-student-heading {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .mark-student-title-row h2 {
+    font-size: 17px;
+  }
+
+  .mark-student-legend {
+    gap: 8px 12px;
+  }
+
+  .mark-student-no-data {
+    margin: 25px auto;
+    padding: 22px 15px;
+  }
+}

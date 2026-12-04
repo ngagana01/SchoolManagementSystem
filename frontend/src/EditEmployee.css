@@ -1,0 +1,250 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.ee-page,
+.ee-page * {
+  box-sizing: border-box;
+}
+
+.ee-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI", sans-serif;
+  color: #393542;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.ee-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 20px;
+  margin-bottom: 12px;
+  border-radius: 3px;
+  color: white;
+  background: linear-gradient(90deg, #4b2b78, #6847c7);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   PAGE TITLE
+========================================= */
+
+.ee-title {
+  margin: 12px 0 10px;
+  text-align: center;
+  color: #4c2ca4;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.ee-card {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 16px 22px;
+  border: 1px solid #e3dff0;
+  border-radius: 12px;
+  background: white;
+}
+
+/* =========================================
+   SECTION TITLES
+========================================= */
+
+.ee-section-title {
+  margin: 0 0 12px;
+  color: #6626a4;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ee-other-title {
+  margin-top: 28px;
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.ee-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
+  width: 100%;
+}
+
+.ee-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.ee-field label {
+  margin-bottom: 6px;
+  color: #40316d;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ee-required {
+  color: #e83e67;
+}
+
+/* =========================================
+   INPUTS AND SELECTS
+========================================= */
+
+.ee-field .form-control,
+.ee-field .form-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid #a89ad6;
+  border-radius: 14px;
+  background-color: white;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.ee-field textarea.form-control {
+  min-height: 75px;
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.ee-field .form-control:focus,
+.ee-field .form-select:focus {
+  border-color: #6548dc;
+  box-shadow: 0 0 0 2px rgba(101, 72, 220, 0.1);
+}
+
+.ee-field .form-control:disabled,
+.ee-field .form-select:disabled {
+  background-color: #f5f3fa;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   IMAGE PREVIEW
+========================================= */
+
+.ee-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.ee-preview img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* =========================================
+   UPDATE BUTTON
+========================================= */
+
+.ee-button-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.ee-update-btn {
+  min-width: 110px;
+  padding: 9px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #5865ff;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ee-update-btn:hover {
+  background: #454fe0;
+}
+
+.ee-update-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .ee-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .ee-breadcrumb {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .ee-card {
+    padding: 15px 12px 20px;
+  }
+
+  .ee-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .ee-section-title {
+    font-size: 11px;
+  }
+
+  .ee-field label {
+    font-size: 10px;
+  }
+
+  .ee-field .form-control,
+  .ee-field .form-select {
+    min-height: 38px;
+    font-size: 12px;
+  }
+
+  .ee-button-row {
+    margin-top: 18px;
+  }
+
+  .ee-update-btn {
+    width: 100%;
+  }
+}

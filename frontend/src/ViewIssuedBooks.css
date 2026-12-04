@@ -1,0 +1,431 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.issued-books-page,
+.issued-books-page * {
+  box-sizing: border-box;
+}
+
+.issued-books-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  color: #33313d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.issued-books-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  margin: 0 0 15px;
+  padding: 10px 20px;
+  color: #ffffff;
+  background: linear-gradient(100deg, #41245f, #6845ca);
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   ADD BUTTON
+========================================= */
+
+.issued-books-add-row {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin: 0 0 13px;
+}
+
+.issued-books-add-btn {
+  min-width: 142px;
+  min-height: 32px;
+  padding: 6px 18px;
+  color: #ffffff;
+  background: #536fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.issued-books-add-btn:hover {
+  background: #3d58e8;
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.issued-books-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 15px 12px 25px;
+  background: #f6f7ff;
+  border: 1px solid #e3e1ed;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(35, 25, 65, 0.04);
+}
+
+/* =========================================
+   CARD TITLE
+========================================= */
+
+.issued-books-title {
+  margin: 1px 0 20px;
+  color: #81229a;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.issued-books-search {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 18px;
+}
+
+.issued-books-search input {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  color: #393743;
+  background: #ffffff;
+  border: 1px solid #d4d3da;
+  border-radius: 3px;
+  outline: none;
+  font-size: 12px;
+}
+
+.issued-books-search input:focus {
+  border-color: #6945ca;
+  box-shadow: 0 0 0 2px rgba(105, 69, 202, 0.1);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.issued-books-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.issued-books-table {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.issued-books-table thead th {
+  height: 36px;
+  padding: 8px 13px;
+  color: #34313a;
+  background: #ffffff;
+  border-bottom: 1px solid #e7e5eb;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.issued-books-table tbody td {
+  height: 38px;
+  padding: 8px 13px;
+  color: #77747c;
+  border-bottom: 1px solid #e9e7ed;
+  text-align: left;
+  font-size: 11px;
+}
+
+.issued-books-table tbody tr:hover {
+  background: #faf9ff;
+}
+
+.issued-books-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.issued-books-empty {
+  height: 65px !important;
+  color: #85818e !important;
+  text-align: center !important;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.issued-books-error {
+  margin-bottom: 12px;
+  padding: 10px;
+  color: #a32d3b;
+  background: #fff0f1;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.issued-books-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 35px;
+  padding: 7px 6px 0;
+  color: #77747c;
+  font-size: 10px;
+}
+
+.issued-books-rows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.issued-books-rows select {
+  width: 48px;
+  min-height: 26px;
+  padding: 3px 4px;
+  color: #3f3b48;
+  background: #ffffff;
+  border: 1px solid #d4d1dc;
+  border-radius: 3px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.issued-books-count {
+  white-space: nowrap;
+}
+
+.issued-books-page-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-height: 26px;
+  padding: 0;
+  color: #4c4856;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.issued-books-page-arrow:disabled {
+  color: #c9c6d0;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .issued-books-card {
+    padding: 14px 10px 22px;
+  }
+
+  .issued-books-table {
+    min-width: 550px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .issued-books-heading {
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .issued-books-add-row {
+    margin-bottom: 12px;
+  }
+
+  .issued-books-add-btn {
+    min-width: 125px;
+    min-height: 34px;
+  }
+
+  .issued-books-card {
+    padding: 12px 8px 20px;
+  }
+
+  .issued-books-title {
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+
+  .issued-books-search input {
+    min-height: 34px;
+  }
+
+  .issued-books-pagination {
+    justify-content: center;
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .issued-books-heading {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .issued-books-add-btn {
+    width: 100%;
+    max-width: 150px;
+  }
+
+  .issued-books-card {
+    padding: 10px 6px 18px;
+  }
+
+  .issued-books-table {
+    min-width: 520px;
+  }
+
+  .issued-books-table thead th,
+  .issued-books-table tbody td {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .issued-books-pagination {
+    justify-content: center;
+    font-size: 9px;
+  }
+}
+
+/* Add Book and Return Book buttons */
+.issued-books-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0 16px;
+  width: 100%;
+}
+
+.issued-books-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 155px;
+  height: 42px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 8px;
+  background: #5268f5;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.issued-books-action-btn:hover {
+  background: #3e50d9;
+  transform: translateY(-1px);
+}
+
+.issued-books-action-btn:active {
+  transform: translateY(0);
+}
+
+.issued-books-action-btn i {
+  font-size: 16px;
+}
+
+/* Mobile responsive */
+@media (max-width: 576px) {
+  .issued-books-actions {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .issued-books-action-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+/* Search box */
+.issued-books-search {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.issued-books-search input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Refresh button */
+.issued-books-refresh-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 12px;
+  margin-bottom: 22px;
+}
+
+.issued-books-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 145px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 7px;
+  background: #536df5;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.issued-books-refresh-btn:hover {
+  background: #4058dc;
+}
+
+.issued-books-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

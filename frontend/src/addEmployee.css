@@ -1,0 +1,296 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.add-employee-page,
+.add-employee-page * {
+  box-sizing: border-box;
+}
+
+.add-employee-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================================
+   PAGE TITLE
+========================================= */
+
+.add-employee-page .student-page-title {
+  width: 100%;
+  min-height: 45px;
+  background: #5d35c4;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.add-employee-page .student-page-title-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.add-employee-page .student-page-title-left i {
+  font-size: 15px;
+}
+
+.add-employee-page .student-page-title-left strong {
+  font-weight: 600;
+}
+
+.add-employee-page .student-title-slash {
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+/* =========================================
+   FORM WRAPPER
+========================================= */
+
+.employee-form-wrapper {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 30px;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.employee-form-card {
+  width: 100%;
+  max-width: 1100px;
+  background: #fbfaff;
+  border: 1px solid #ddd9ef;
+  border-radius: 13px;
+  padding: 18px 22px 24px;
+}
+
+/* =========================================
+   CARD HEADING
+========================================= */
+
+.employee-form-heading {
+  margin: 0 0 18px;
+  text-align: center;
+  color: #4d3293;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* =========================================
+   FORM SECTION
+========================================= */
+
+.employee-section {
+  margin-bottom: 20px;
+}
+
+.employee-section h4 {
+  margin: 0 0 13px;
+  color: #7b359a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================
+   THREE COLUMN GRID
+========================================= */
+
+.employee-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 26px;
+  row-gap: 16px;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.employee-field {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.employee-field label {
+  margin-bottom: 5px;
+  font-size: 11px;
+  color: #3e207c;
+  font-weight: 500;
+}
+
+.employee-field label span {
+  color: #ff4f4f;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.employee-field input,
+.employee-field select,
+.employee-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #8066cf;
+  border-radius: 18px;
+  background: #fff;
+  color: #333;
+  font-size: 12px;
+  outline: none;
+}
+
+.employee-field input,
+.employee-field select {
+  height: 38px;
+  padding: 0 13px;
+}
+
+.employee-field textarea {
+  min-height: 58px;
+  resize: vertical;
+  padding: 10px 13px;
+  border-radius: 15px;
+}
+
+.employee-field input:focus,
+.employee-field select:focus,
+.employee-field textarea:focus {
+  border-color: #653fc9;
+  box-shadow: 0 0 0 2px rgba(101, 63, 201, 0.1);
+}
+
+/* =========================================
+   FILE INPUT
+========================================= */
+
+.employee-field input[type="file"] {
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.employee-form-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.employee-reset-btn,
+.employee-submit-btn {
+  min-width: 112px;
+  height: 40px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.employee-reset-btn {
+  background: #ff8b2e;
+}
+
+.employee-submit-btn {
+  background: #5370f3;
+}
+
+.employee-reset-btn:hover {
+  background: #ed7820;
+}
+
+.employee-submit-btn:hover {
+  background: #405dd7;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+  .employee-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+  }
+
+  .employee-form-card {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .employee-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .employee-form-card {
+    padding: 16px;
+  }
+
+  .employee-form-heading {
+    font-size: 18px;
+  }
+
+  .employee-form-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .employee-reset-btn,
+  .employee-submit-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .add-employee-page .student-page-title {
+    padding: 10px 12px;
+  }
+
+  .add-employee-page .student-page-title-left {
+    font-size: 11px;
+    gap: 7px;
+  }
+
+  .employee-form-card {
+    padding: 12px;
+    border-radius: 9px;
+  }
+
+  .employee-section h4 {
+    font-size: 13px;
+  }
+}

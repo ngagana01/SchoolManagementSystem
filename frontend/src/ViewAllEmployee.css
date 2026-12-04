@@ -1,0 +1,539 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.employee-page,
+.employee-page * {
+  box-sizing: border-box;
+}
+
+.employee-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   ADD NEW BUTTON ROW
+========================================= */
+
+.employee-add-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.employee-add-btn {
+  min-height: 42px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #5965f5;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.employee-add-btn:hover {
+  background: #414bd5;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   SEARCH BOX
+========================================= */
+
+.employee-search-box {
+  width: 100%;
+  margin: 15px 0 22px;
+}
+
+.employee-search-box input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 15px;
+  border: 1px solid #dedbea;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-size: 15px;
+  outline: none;
+  box-shadow: 0 2px 6px rgba(40, 30, 80, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.employee-search-box input:focus {
+  border-color: #704bd4;
+  box-shadow: 0 0 0 3px rgba(112, 75, 212, 0.1);
+}
+
+/* =========================================
+   EMPLOYEE GRID / ROW
+========================================= */
+
+.employee-page > .row {
+  margin-top: 10px;
+}
+
+.employee-page .row > div {
+  display: flex;
+}
+
+/* =========================================
+   EMPLOYEE CARD
+========================================= */
+
+.employee-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 390px;
+  padding: 22px 16px 18px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e3e1ed;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(47, 34, 91, 0.05);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.employee-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(64, 43, 120, 0.11);
+}
+
+/* =========================================
+   EMPLOYEE PHOTO
+========================================= */
+
+.employee-card-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100px;
+  margin-bottom: 14px;
+}
+
+.employee-card-image img {
+  display: block;
+  width: 94px;
+  height: 94px;
+  object-fit: cover;
+  object-position: center;
+  border: 3px solid #eee8ff;
+  border-radius: 50%;
+  background: #f0ebff;
+}
+
+.employee-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 94px;
+  height: 94px;
+  border: 3px solid #eee8ff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6844c7, #9676ed);
+  color: #fff;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+/* =========================================
+   EMPLOYEE CARD BODY
+========================================= */
+
+.employee-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+}
+
+/* =========================================
+   EMPLOYEE DESIGNATION
+========================================= */
+
+.employee-role {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 14px;
+  margin-bottom: 3px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #eee5ff;
+  color: #5936a5;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================
+   ACTIVE / INACTIVE BADGE
+========================================= */
+
+.employee-card .badge {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   EMPLOYEE NAME
+========================================= */
+
+.employee-name {
+  width: 100%;
+  margin: 12px 0 7px;
+  overflow-wrap: anywhere;
+  color: #34245f;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* =========================================
+   EMPLOYEE ID
+========================================= */
+
+.employee-id {
+  margin: 0 0 10px;
+  color: #6d5b91;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* =========================================
+   EMAIL AND CONTACT
+========================================= */
+
+.employee-email,
+.employee-contact {
+  width: 100%;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.employee-email {
+  min-height: 20px;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.employee-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.employee-card-actions .btn {
+  min-width: 65px;
+  min-height: 35px;
+  padding: 7px 11px;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.employee-card-actions .btn:hover {
+  transform: translateY(-1px);
+}
+
+.employee-card-actions .btn-primary {
+  background: #5368ef;
+}
+
+.employee-card-actions .btn-primary:hover {
+  background: #3f50ce;
+}
+
+.employee-card-actions .btn-info {
+  background: #16b9d0;
+  color: #fff;
+}
+
+.employee-card-actions .btn-info:hover {
+  background: #1195aa;
+  color: #fff;
+}
+
+.employee-card-actions .btn-warning {
+  background: #f4b52f;
+  color: #382700;
+}
+
+.employee-card-actions .btn-warning:hover {
+  background: #dfa01b;
+}
+
+.employee-card-actions .btn-success {
+  background: #198754;
+  color: #fff;
+}
+
+.employee-card-actions .btn-success:hover {
+  background: #146c43;
+}
+
+/* =========================================
+   LOGIN ACCOUNT SECTION
+========================================= */
+
+.employee-account-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 43px;
+  margin-top: 14px;
+}
+
+.employee-account-action .btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 1px solid #6844c7;
+  border-radius: 6px;
+  background: #6844c7;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.employee-account-action .btn:hover {
+  background: #43245f;
+  color: #fff;
+}
+
+.employee-account-created {
+  display: block;
+  width: 100%;
+  padding: 11px 8px;
+  border-radius: 6px;
+  background: #e4f7eb;
+  color: #168443;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* =========================================
+   LOADING / EMPTY / ERROR MESSAGES
+========================================= */
+
+.employee-page .alert {
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.employee-page .spinner-border {
+  width: 32px;
+  height: 32px;
+}
+
+/* =========================================
+   CREATE LOGIN MODAL
+========================================= */
+
+.employee-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(20, 15, 40, 0.6);
+}
+
+.employee-modal {
+  width: 100%;
+  max-width: 450px;
+  overflow: hidden;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+}
+
+.employee-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 20px;
+  background: linear-gradient(90deg, #43245f, #6844c7);
+  color: #fff;
+}
+
+.employee-modal-header h5 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.employee-modal-header .btn-close {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+
+.employee-modal-body {
+  padding: 22px;
+}
+
+.employee-modal-body p {
+  margin-bottom: 10px;
+  color: #555;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.employee-modal-body label {
+  margin-top: 12px;
+  margin-bottom: 7px;
+  color: #34245f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.employee-modal-body input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #d8d4e3;
+  border-radius: 6px;
+  outline: none;
+}
+
+.employee-modal-body input:focus {
+  border-color: #6844c7;
+  box-shadow: 0 0 0 3px rgba(104, 68, 199, 0.1);
+}
+
+.employee-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 15px 20px;
+  border-top: 1px solid #eee;
+}
+
+.employee-modal-footer button {
+  min-width: 100px;
+  padding: 9px 15px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1400px) {
+  .employee-card {
+    min-height: 400px;
+    padding: 24px 18px 20px;
+  }
+}
+
+/* =========================================
+   TABLET / SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1199px) {
+  .employee-card {
+    min-height: 385px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 767px) {
+  .employee-add-row {
+    justify-content: flex-start;
+  }
+
+  .employee-search-box {
+    margin-bottom: 18px;
+  }
+
+  .employee-card {
+    min-height: 370px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575px) {
+  .employee-add-row {
+    justify-content: stretch;
+  }
+
+  .employee-add-row button {
+    flex: 1;
+  }
+
+  .employee-search-box input {
+    min-height: 43px;
+    font-size: 13px;
+  }
+
+  .employee-card {
+    min-height: 360px;
+    padding: 20px 15px;
+  }
+
+  .employee-card-actions {
+    gap: 8px;
+  }
+
+  .employee-card-actions .btn {
+    flex: 1;
+    min-width: 75px;
+  }
+
+  .employee-modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .employee-modal-footer button {
+    width: 100%;
+  }
+}
+

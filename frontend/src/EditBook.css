@@ -1,0 +1,84 @@
+
+.edit-book-page {
+  padding: 20px;
+}
+
+.edit-book-form {
+  margin-top: 25px;
+  padding: 25px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.edit-book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.edit-book-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-book-field label {
+  font-weight: 600;
+  color: #333;
+}
+
+.edit-book-field input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #d5d5df;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.edit-book-field input:focus {
+  border-color: #5d35c4;
+  box-shadow: 0 0 0 2px rgba(93, 53, 196, 0.12);
+}
+
+.edit-book-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.edit-book-actions button {
+  border: none;
+  padding: 11px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-book-cancel {
+  background: #eee;
+  color: #333;
+}
+
+.edit-book-save {
+  background: #5d35c4;
+  color: #fff;
+}
+
+.edit-book-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .edit-book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-book-form {
+    padding: 16px;
+  }
+}

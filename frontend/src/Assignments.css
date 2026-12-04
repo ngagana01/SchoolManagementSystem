@@ -1,0 +1,819 @@
+
+.assignments-page {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.assignment-card {
+  width: 100%;
+  min-width: 0;
+  margin-top: 20px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e7e2ef;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(50, 30, 80, 0.06);
+}
+
+.assignment-card h3 {
+  margin: 0 0 18px;
+  color: #43266f;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.assignment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  gap: 17px;
+}
+
+.assignment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 15px;
+}
+
+.assignment-field label {
+  color: #383044;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.assignment-field input,
+.assignment-field select,
+.assignment-field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  color: #333;
+  background: #fff;
+  border: 1px solid #d6cfe1;
+  border-radius: 6px;
+  outline: none;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.assignment-field input,
+.assignment-field select {
+  min-height: 42px;
+}
+
+.assignment-field textarea {
+  resize: vertical;
+}
+
+.assignment-field input:focus,
+.assignment-field select:focus,
+.assignment-field textarea:focus {
+  border-color: #704bd4;
+  box-shadow: 0 0 0 2px rgba(112, 75, 212, 0.12);
+}
+
+.assignment-field select:disabled {
+  background: #f3f1f6;
+  cursor: not-allowed;
+}
+
+.assignment-field small {
+  color: #71687d;
+  font-size: 11px;
+}
+
+.assignment-full-width {
+  grid-column: 1 / -1;
+}
+
+.assignment-primary-btn,
+.assignment-publish-btn,
+.assignment-view-btn,
+.assignment-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  color: #fff;
+  background: #5736b6;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.assignment-primary-btn:hover,
+.assignment-publish-btn:hover {
+  background: #43268f;
+}
+
+.assignment-primary-btn:disabled,
+.assignment-publish-btn:disabled,
+.assignment-refresh-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.assignment-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.assignment-list-heading h3 {
+  margin: 0;
+}
+
+.assignment-refresh-btn {
+  color: #5736b6;
+  background: #f2eef9;
+  border: 1px solid #ded4f0;
+}
+
+.assignment-refresh-btn:hover {
+  background: #e8e0f5;
+}
+
+.assignment-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.assignment-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.assignment-table th {
+  padding: 13px 11px;
+  color: #fff;
+  background: #5736b6;
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.assignment-table td {
+  padding: 12px 11px;
+  color: #393342;
+  border-bottom: 1px solid #eeeaf3;
+  vertical-align: middle;
+}
+
+.assignment-table tbody tr:nth-child(even) {
+  background: #faf9fc;
+}
+
+.assignment-table tbody tr:hover {
+  background: #f2eef9;
+}
+
+.assignment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.assignment-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.assignment-status.published {
+  color: #146c43;
+  background: #d9f2e5;
+}
+
+.assignment-status.draft {
+  color: #946200;
+  background: #fff0c2;
+}
+
+.assignment-status.submitted {
+  color: #2855a1;
+  background: #e0ebff;
+}
+
+.assignment-publish-btn {
+  background: #198754;
+}
+
+.assignment-publish-btn:hover {
+  background: #146c43;
+}
+
+.assignment-view-btn {
+  color: #5736b6;
+  background: #f2eef9;
+  border: 1px solid #ded4f0;
+}
+
+.assignment-view-btn:hover {
+  background: #e8e0f5;
+}
+
+.assignment-empty {
+  padding: 30px 15px;
+  color: #71687d;
+  text-align: center;
+  background: #faf9fc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.assignment-empty i {
+  display: block;
+  margin-bottom: 12px;
+  color: #704bd4;
+  font-size: 38px;
+}
+
+.assignment-error,
+.assignment-success {
+  margin-top: 15px;
+  padding: 11px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.assignment-error {
+  color: #b42318;
+  background: #fff1f0;
+  border: 1px solid #ffd5d2;
+}
+
+.assignment-success {
+  color: #146c43;
+  background: #e7f6ed;
+  border: 1px solid #c5e9d2;
+}
+
+.student-assignment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.student-assignment-card {
+  margin-top: 20px;
+}
+
+.student-assignment-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eeeaf3;
+}
+
+.student-assignment-heading h3 {
+  margin: 8px 0 6px;
+}
+
+.student-assignment-heading p {
+  margin: 0;
+  color: #71687d;
+  font-size: 13px;
+}
+
+.assignment-type-label {
+  display: inline-block;
+  padding: 5px 9px;
+  color: #5736b6;
+  background: #f2eef9;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.student-assignment-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  margin-top: 15px;
+}
+
+.student-assignment-details p,
+.assignment-submission-info p {
+  margin: 0;
+  color: #51495e;
+  font-size: 13px;
+}
+
+.student-assignment-instructions {
+  margin-top: 18px;
+  padding: 15px;
+  background: #faf9fc;
+  border-radius: 7px;
+}
+
+.student-assignment-instructions strong {
+  color: #43266f;
+  font-size: 13px;
+}
+
+.student-assignment-instructions p {
+  margin: 8px 0 0;
+  color: #51495e;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.assignment-attachment-link {
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.assignment-attachment-link a,
+.assignment-submission-info a,
+.assignment-table td a {
+  color: #5736b6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.assignment-attachment-link a:hover,
+.assignment-submission-info a:hover,
+.assignment-table td a:hover {
+  text-decoration: underline;
+}
+
+.assignment-submission-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 15px;
+  background: #f2f8ff;
+  border: 1px solid #dceaff;
+  border-radius: 7px;
+}
+
+.assignment-submission-info strong {
+  color: #2855a1;
+  font-size: 13px;
+}
+
+.student-assignment-submit-form {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #eeeaf3;
+}
+
+.student-assignment-submit-form h4 {
+  margin: 0 0 15px;
+  color: #43266f;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.submission-answer {
+  max-width: 220px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.submission-review-input,
+.submission-review-textarea {
+  width: 105px;
+  padding: 8px;
+  border: 1px solid #d6cfe1;
+  border-radius: 5px;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.submission-review-textarea {
+  width: 150px;
+  resize: vertical;
+}
+
+@media (max-width: 900px) {
+  .assignment-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .assignment-full-width {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .assignment-card {
+    padding: 15px;
+  }
+
+  .student-assignment-details {
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .student-assignment-heading {
+    flex-direction: column;
+  }
+
+  .assignment-primary-btn {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   ONLINE QUIZ / TEST QUESTIONS
+======================================== */
+
+.assignment-question-card {
+  padding: 18px;
+  margin: 16px 0;
+  border: 1px solid #e3dcef;
+  border-radius: 10px;
+  background: #faf9fd;
+}
+
+.assignment-question-card h4 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  color: #493078;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.assignment-question-card h4 span {
+  flex-shrink: 0;
+  color: #6845ca;
+  font-size: 13px;
+}
+
+.assignment-question-card > p {
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.assignment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.assignment-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e5e0ee;
+  border-radius: 7px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.assignment-options input {
+  accent-color: #6845ca;
+}
+
+.assignment-question-card textarea,
+.assignment-question-card input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #d9d2e6;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.assignment-question-card textarea:focus,
+.assignment-question-card input:focus {
+  outline: none;
+  border-color: #6845ca;
+}
+
+/* ========================================
+   TEACHER SUBMISSION SUMMARY
+======================================== */
+
+.assignment-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.assignment-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 12px;
+  border: 1px solid #e6e0f0;
+  border-radius: 10px;
+  background: #faf9fd;
+}
+
+.assignment-summary-item strong {
+  color: #5736b6;
+  font-size: 26px;
+}
+
+.assignment-summary-item span {
+  color: #666;
+  font-size: 13px;
+}
+
+/* ========================================
+   SUBMISSION REVIEW CARDS
+======================================== */
+
+.assignment-submission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.assignment-review-card {
+  padding: 18px;
+  border: 1px solid #e6e0f0;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.assignment-review-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.assignment-review-heading h4 {
+  margin: 0 0 5px;
+  color: #493078;
+}
+
+.assignment-review-heading p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.assignment-student-answer {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7f5fb;
+}
+
+.assignment-student-answer p {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assignment-review-form {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #e8e3ef;
+}
+
+.assignment-review-form h4 {
+  color: #493078;
+  margin-bottom: 14px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+  .assignment-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .assignment-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .assignment-summary-item {
+    padding: 13px 10px;
+  }
+
+  .assignment-summary-item strong {
+    font-size: 22px;
+  }
+
+  .assignment-review-card {
+    padding: 13px;
+  }
+
+  .assignment-review-heading {
+    align-items: flex-start;
+  }
+
+  .assignment-question-card {
+    padding: 12px;
+  }
+
+  .assignment-question-card h4 {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   ONLINE TEST QUESTION BUILDER
+========================================= */
+
+.online-test-builder {
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid #e3dcef;
+  border-radius: 12px;
+  background: #faf9fd;
+}
+
+.online-test-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.online-test-heading h3 {
+  margin: 0 0 6px;
+  color: #493078;
+  font-size: 21px;
+}
+
+.online-test-heading p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.online-test-total {
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: #5736b6;
+  background: #eee7fb;
+  font-weight: 700;
+}
+
+.online-question-card {
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid #e4dced;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.online-question-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.online-question-top h4 {
+  margin: 0;
+  color: #493078;
+  font-size: 17px;
+}
+
+.online-remove-question,
+.online-remove-option {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #b42318;
+  background: #fff0ef;
+  cursor: pointer;
+}
+
+.online-answer-section {
+  margin-top: 18px;
+}
+
+.online-answer-section > label {
+  display: block;
+  margin-bottom: 10px;
+  color: #493078;
+  font-weight: 600;
+}
+
+.online-answer-section select,
+.online-answer-section textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #d9d2e6;
+  border-radius: 7px;
+  background: #fff;
+  font: inherit;
+}
+
+.online-option-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.online-option-row input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: #6845ca;
+}
+
+.online-option-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d9d2e6;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.online-add-option,
+.online-add-question {
+  border: 1px solid #6845ca;
+  border-radius: 7px;
+  padding: 10px 15px;
+  color: #6845ca;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.online-add-question {
+  margin-top: 20px;
+  color: #fff;
+  background: #6845ca;
+}
+
+.online-add-option:disabled,
+.online-remove-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.online-answer-section small {
+  display: block;
+  margin-top: 8px;
+  color: #777;
+  font-size: 12px;
+}
+
+.online-question-card textarea:focus,
+.online-question-card input:focus,
+.online-question-card select:focus {
+  outline: none;
+  border-color: #6845ca;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .online-test-builder {
+    padding: 13px;
+  }
+
+  .online-question-card {
+    padding: 13px;
+  }
+
+  .online-test-heading {
+    align-items: flex-start;
+  }
+
+  .online-option-row {
+    flex-wrap: wrap;
+  }
+
+  .online-option-row input[type="text"] {
+    flex-basis: 70%;
+  }
+}

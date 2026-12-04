@@ -1,0 +1,283 @@
+
+.view-employee-attendance-page {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.view-employee-attendance-page * {
+  box-sizing: border-box;
+}
+
+/* Summary cards */
+.employee-report-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.employee-report-card {
+  background: #fff;
+  border: 1px solid #e5e0f0;
+  border-left: 4px solid #6845ca;
+  border-radius: 9px;
+  padding: 17px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.employee-report-card span {
+  display: block;
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.employee-report-card h3 {
+  margin: 0;
+  color: #41245f;
+  font-size: 25px;
+}
+
+.employee-report-card.present {
+  border-left-color: #269b61;
+}
+
+.employee-report-card.absent {
+  border-left-color: #dc4c4c;
+}
+
+.employee-report-card.leave {
+  border-left-color: #e5a32b;
+}
+
+/* Filters */
+.employee-report-filter {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: #fff;
+  padding: 18px;
+  border: 1px solid #e8e3f0;
+  border-radius: 9px;
+  margin-bottom: 20px;
+}
+
+.employee-report-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 170px;
+}
+
+.employee-report-filter-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+.employee-report-filter-field input {
+  width: 100%;
+  height: 39px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 7px 10px;
+  outline: none;
+  font-size: 13px;
+}
+
+.employee-report-filter-field input:focus {
+  border-color: #6845ca;
+  box-shadow: 0 0 0 2px rgba(104, 69, 202, 0.1);
+}
+
+.employee-report-search {
+  flex: 1;
+}
+
+.employee-report-clear {
+  height: 39px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 5px;
+  background: #6845ca;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.employee-report-clear:hover {
+  background: #5032a5;
+}
+
+/* Tabs */
+.employee-report-tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 18px;
+}
+
+.employee-report-tabs button {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 11px 17px;
+  color: #555;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.employee-report-tabs button.active {
+  color: #6845ca;
+  border-bottom-color: #6845ca;
+}
+
+/* Table */
+.employee-report-table-card {
+  background: #fff;
+  border: 1px solid #e8e3f0;
+  border-radius: 9px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  min-width: 0;
+}
+
+.employee-report-table-title {
+  color: #41245f;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 17px;
+}
+
+.employee-report-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.employee-report-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+}
+
+.employee-report-table th,
+.employee-report-table td {
+  padding: 12px 13px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.employee-report-table th {
+  background: #f3effb;
+  color: #41245f;
+  font-weight: 600;
+}
+
+.employee-report-table tbody tr:hover {
+  background: #faf8ff;
+}
+
+.employee-report-empty {
+  text-align: center !important;
+  color: #777;
+  padding: 25px !important;
+}
+
+/* Status badges */
+.employee-status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.employee-status-badge.present {
+  color: #187747;
+  background: #e2f5e9;
+}
+
+.employee-status-badge.absent {
+  color: #b52f2f;
+  background: #fde8e8;
+}
+
+.employee-status-badge.leave {
+  color: #99630b;
+  background: #fff3d8;
+}
+
+.employee-report-message,
+.employee-report-error {
+  text-align: center;
+  padding: 25px;
+  font-size: 14px;
+}
+
+.employee-report-message {
+  color: #555;
+}
+
+.employee-report-error {
+  color: #c62828;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .employee-report-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .employee-report-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .employee-report-card {
+    padding: 13px;
+  }
+
+  .employee-report-card h3 {
+    font-size: 22px;
+  }
+
+  .employee-report-filter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .employee-report-filter-field {
+    width: 100%;
+  }
+
+  .employee-report-clear {
+    width: 100%;
+  }
+
+  .employee-report-tabs {
+    overflow-x: auto;
+  }
+
+  .employee-report-tabs button {
+    white-space: nowrap;
+  }
+
+  .employee-report-table-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .employee-report-summary {
+    grid-template-columns: 1fr;
+  }
+}

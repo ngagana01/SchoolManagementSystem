@@ -1,0 +1,622 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.employee-details-page,
+.employee-details-page * {
+  box-sizing: border-box;
+}
+
+.employee-details-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #393542;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.employee-details-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 20px;
+  margin-bottom: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #4b287d, #7146d2);
+  color: #fff;
+  font-size: 12px;
+}
+
+.employee-details-breadcrumb strong {
+  font-weight: 600;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.employee-details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(230px, 0.8fr);
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   EMPLOYEE PROFILE CARD
+========================================= */
+
+.employee-profile-card {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #e7e2ee;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(43 25 73 / 3%);
+}
+
+/* Purple banner */
+
+.employee-profile-banner {
+  position: relative;
+  height: 55px;
+  border-radius: 0 0 18px 18px;
+  background: #a88aff;
+}
+
+/* Profile image */
+
+.employee-profile-icon {
+  position: absolute;
+  z-index: 2;
+  top: 31px;
+  left: 25px;
+  display: flex;
+  width: 57px;
+  height: 57px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #0782cf;
+  color: #fff;
+  font-size: 45px;
+}
+
+.employee-profile-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Banner decoration */
+
+.employee-banner-decoration {
+  position: absolute;
+  top: 9px;
+  right: 24px;
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 25%);
+  color: #f2eaff;
+  font-size: 25px;
+}
+
+/* Name and role */
+
+.employee-profile-heading {
+  min-height: 47px;
+  padding: 5px 12px 7px 95px;
+}
+
+.employee-profile-heading h2 {
+  overflow-wrap: anywhere;
+  margin: 0 0 3px;
+  color: #292536;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.employee-role-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: #d5f6e4;
+  color: #21875b;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+/* =========================================
+   EMPLOYEE INFORMATION
+========================================= */
+
+.employee-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 9px;
+  align-items: start;
+  padding: 0 12px 12px;
+}
+
+.employee-information-box {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eee6ff;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.employee-detail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+  padding: 6px 9px;
+  border-bottom: 1px solid #f0ecf7;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.employee-detail-row:last-child {
+  border-bottom: none;
+}
+
+.employee-detail-label {
+  min-width: 0;
+  color: #5734b5;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.employee-detail-value {
+  min-width: 0;
+  color: #393542;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Third information card */
+
+.employee-extra-information {
+  grid-column: 1;
+}
+
+/* =========================================
+   ATTENDANCE REPORT
+========================================= */
+
+.employee-attendance-card {
+  min-width: 0;
+  min-height: 213px;
+  padding: 12px;
+  border: 1px solid #eee8f7;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.attendance-report-heading {
+  margin-bottom: 15px;
+}
+
+.attendance-report-heading h3 {
+  margin: 0 0 4px;
+  color: #85269a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.attendance-report-heading p {
+  margin: 0;
+  color: #96909e;
+  font-size: 8px;
+}
+
+/* Statistics and chart */
+
+.attendance-report-content {
+  display: grid;
+  grid-template-columns: minmax(75px, 0.85fr) minmax(90px, 1fr);
+  gap: 7px;
+  align-items: center;
+}
+
+.attendance-statistics {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.attendance-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.attendance-stat-icon {
+  display: flex;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f0f0f0;
+  font-size: 13px;
+}
+
+.present-icon {
+  background: #d9f5e6;
+  color: #47c984;
+}
+
+.absent-icon {
+  background: #ffe2e5;
+  color: #ff6269;
+}
+
+.leave-icon {
+  background: #fff0d9;
+  color: #ff9c31;
+}
+
+.attendance-stat-row > div:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.attendance-stat-label {
+  color: #4d4655;
+  font-size: 9px;
+}
+
+.attendance-stat-row strong {
+  color: #302b38;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Pie chart */
+
+.attendance-chart-area {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.attendance-pie-chart {
+  position: relative;
+  width: min(100%, 115px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    #45bd89 0% 74%,
+    #f04e18 74% 94%,
+    #ffb52d 94% 100%
+  );
+}
+
+.chart-label {
+  position: absolute;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.chart-label-present {
+  top: 56%;
+  left: 24%;
+}
+
+.chart-label-absent {
+  top: 20%;
+  right: 12%;
+}
+
+.chart-label-leave {
+  right: 9%;
+  bottom: 17%;
+}
+
+/* Chart legend */
+
+.attendance-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+}
+
+.attendance-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #77717f;
+  font-size: 8px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.present-dot {
+  background: #45bd89;
+}
+
+.absent-dot {
+  background: #f04e18;
+}
+
+.leave-dot {
+  background: #ffb52d;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.employee-details-error {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #f2c6c6;
+  border-radius: 6px;
+  background: #fff;
+  color: #b42318;
+  font-size: 14px;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+  .employee-details-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .employee-profile-card,
+  .employee-attendance-card {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+  .employee-details-breadcrumb {
+    padding: 10px 12px;
+  }
+
+  .employee-information-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .employee-extra-information {
+    grid-column: auto;
+  }
+
+  .employee-detail-row {
+    font-size: 11px;
+  }
+
+  .attendance-report-content {
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  .employee-detail-row {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  .employee-profile-heading {
+    padding-left: 88px;
+  }
+
+  .employee-profile-icon {
+    left: 18px;
+  }
+
+  .employee-attendance-card {
+    padding: 9px;
+  }
+}
+
+/* =========================================
+   REAL ATTENDANCE REPORT ADDITIONS
+========================================= */
+
+.attendance-total-days {
+  margin: 0;
+  color: #77717f;
+  font-size: 9px;
+  text-align: center;
+}
+
+.attendance-total-days strong {
+  color: #5734b5;
+  font-size: 10px;
+}
+
+.attendance-no-records {
+  grid-column: 1 / -1;
+  margin: 5px 0 0;
+  color: #96909e;
+  font-size: 10px;
+  text-align: center;
+}
+
+.employee-attendance-error {
+  grid-column: 1 / -1;
+  padding: 12px;
+  border-radius: 5px;
+  background: #fff1f0;
+  color: #b42318;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* =========================================
+   EMPLOYEE ATTENDANCE HISTORY
+========================================= */
+
+.employee-attendance-history {
+  width: 100%;
+  min-width: 0;
+  margin-top: 15px;
+  padding: 15px;
+  border: 1px solid #e7e2ee;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(43 25 73 / 3%);
+}
+
+.attendance-history-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.attendance-history-heading h3 {
+  margin: 0 0 4px;
+  color: #5734b5;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.attendance-history-heading p {
+  margin: 0;
+  color: #96909e;
+  font-size: 11px;
+}
+
+.attendance-history-count {
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: #f1ebff;
+  color: #5734b5;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.attendance-history-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.attendance-history-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+}
+
+.attendance-history-table th {
+  padding: 11px 12px;
+  background: #f5f0ff;
+  color: #5734b5;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.attendance-history-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #f0ecf7;
+  color: #514b59;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.attendance-history-table tbody tr:hover {
+  background: #faf8ff;
+}
+
+.attendance-history-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.attendance-history-status {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.attendance-history-status.present {
+  background: #d9f5e6;
+  color: #21875b;
+}
+
+.attendance-history-status.absent {
+  background: #ffe2e5;
+  color: #d93645;
+}
+
+.attendance-history-status.leave {
+  background: #fff0d9;
+  color: #c77b16;
+}
+
+.attendance-history-empty {
+  padding: 30px 10px;
+  color: #96909e;
+  text-align: center;
+}
+
+.attendance-history-empty i {
+  color: #9a7ad8;
+  font-size: 30px;
+}
+
+.attendance-history-empty p {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .employee-attendance-history {
+    padding: 10px;
+  }
+
+  .attendance-history-heading h3 {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,229 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.issue-book-page,
+.issue-book-page * {
+  box-sizing: border-box;
+}
+
+.issue-book-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  color: #333;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   BREADCRUMB HEADING
+========================================= */
+
+.issue-book-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 10px 20px;
+  margin-bottom: 25px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #43245f, #6844c7);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.issue-book-card {
+  width: 100%;
+  max-width: 620px;
+  min-width: 0;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #ddcaff;
+  border-radius: 13px;
+  background-color: #f8f7ff;
+  box-shadow: 0 1px 3px rgba(91, 52, 167, 0.04);
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.issue-book-card-header {
+  padding: 10px 12px;
+  background-color: #a982ff;
+  color: white;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* =========================================
+   FORM LAYOUT
+========================================= */
+
+.issue-book-card form {
+  width: 100%;
+  padding: 22px;
+}
+
+.issue-book-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 15px;
+}
+
+.issue-book-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.issue-book-field label {
+  margin-bottom: 2px;
+  color: #43218b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.issue-book-field input,
+.issue-book-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid #9580c9;
+  border-radius: 20px;
+  outline: none;
+  background-color: white;
+  color: #333;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.issue-book-field input:focus,
+.issue-book-field select:focus {
+  border-color: #6844c7;
+  box-shadow: 0 0 0 2px rgba(104, 68, 199, 0.12);
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.issue-book-submit-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.issue-book-submit-btn {
+  min-width: 120px;
+  min-height: 36px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #5575ff;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.issue-book-submit-btn:hover {
+  background-color: #365cf0;
+}
+
+.issue-book-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .issue-book-breadcrumb {
+    min-height: 40px;
+    padding: 9px 12px;
+    margin-bottom: 22px;
+    font-size: 12px;
+  }
+
+  .issue-book-card {
+    max-width: 560px;
+  }
+
+  .issue-book-card form {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+  .issue-book-breadcrumb {
+    padding: 9px 10px;
+    margin-bottom: 18px;
+    font-size: 11px;
+  }
+
+  .issue-book-card {
+    max-width: 100%;
+    border-radius: 10px;
+  }
+
+  .issue-book-card-header {
+    font-size: 15px;
+  }
+
+  .issue-book-card form {
+    padding: 16px;
+  }
+
+  .issue-book-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .issue-book-field input,
+  .issue-book-field select {
+    min-height: 38px;
+  }
+
+  .issue-book-submit-container {
+    margin-top: 22px;
+  }
+
+  .issue-book-submit-btn {
+    width: 100%;
+    max-width: 180px;
+    min-height: 38px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .issue-book-card form {
+    padding: 12px;
+  }
+
+  .issue-book-breadcrumb {
+    gap: 7px;
+  }
+}

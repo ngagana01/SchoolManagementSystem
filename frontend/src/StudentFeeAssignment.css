@@ -1,0 +1,91 @@
+.student-fee-assignment-page {
+  min-height: 100vh;
+  padding: 25px 0px 0px;
+  background-color: #f6f7fc;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.assignment-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding: 18px 22px;
+  background-color: #5d35c4;
+  border-radius: 8px;
+  color: #ffffff;
+}
+
+.assignment-page-header h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.assignment-page-header p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.assignment-card {
+  padding: 28px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.assignment-card .form-label {
+  margin-bottom: 8px;
+  color: #34304a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.assignment-card .form-control,
+.assignment-card .form-select {
+  min-height: 43px;
+  border: 1px solid #dfe1eb;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.assignment-card .form-control:focus,
+.assignment-card .form-select:focus {
+  border-color: #5d35c4;
+  box-shadow: 0 0 0 0.2rem rgba(93, 53, 196, 0.12);
+}
+
+.assignment-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.assignment-form-actions .btn {
+  min-width: 120px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .student-fee-assignment-page {
+    padding: 15px;
+  }
+
+  .assignment-card {
+    padding: 18px;
+  }
+
+  .assignment-page-header h2 {
+    font-size: 19px;
+  }
+
+  .assignment-form-actions {
+    flex-direction: column;
+  }
+
+  .assignment-form-actions .btn {
+    width: 100%;
+  }
+}

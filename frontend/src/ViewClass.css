@@ -1,0 +1,400 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.class-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  background: transparent;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.class-content {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page-header {
+  width: 100%;
+  min-height: 45px;
+  background: #5d35c4;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* =========================================
+   ADD BUTTON
+========================================= */
+
+.add-btn-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin: 12px 0;
+}
+
+.add-new-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  background: #4f73ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.add-new-btn:hover {
+  background: #365cf0;
+  color: white;
+}
+
+/* =========================================
+   CARD CONTAINER
+========================================= */
+
+.class-container {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid #ececec;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   CLASS GRID
+========================================= */
+
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* =========================================
+   CLASS CARD
+========================================= */
+
+.class-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 165px;
+  height: 100%;
+
+  background: white;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 12px;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: 0.3s;
+}
+
+.class-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.class-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.class-tag,
+.section-tag {
+  background: #efe9ff;
+  color: #6f42c1;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.class-card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gender-stat {
+  text-align: center;
+  min-width: 0;
+}
+
+.gender-stat small {
+  font-size: 10px;
+  color: #666;
+}
+
+.gender-info {
+  margin-top: 8px;
+}
+
+.gender-info small {
+  display: block;
+  color: #888;
+}
+
+.gender-info strong {
+  color: #333;
+}
+
+.student-total {
+  text-align: center;
+}
+
+.student-total small {
+  display: block;
+  font-size: 10px;
+  color: #666;
+}
+
+.student-total strong {
+  font-size: 28px;
+  color: #6f42c1;
+  font-weight: 700;
+}
+
+/* =========================================
+   PROGRESS CIRCLES
+========================================= */
+
+.progress-circle {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  background:
+    radial-gradient(
+      closest-side,
+      white 75%,
+      transparent 76% 100%
+    ),
+    conic-gradient(
+      #7b61ff var(--percentage),
+      #e6e6e6 0
+    );
+}
+
+.progress-circle span {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.girls-circle {
+  background:
+    radial-gradient(
+      closest-side,
+      white 75%,
+      transparent 76% 100%
+    ),
+    conic-gradient(
+      #ffb300 var(--percentage),
+      #e6e6e6 0
+    );
+}
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.class-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.class-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #555;
+}
+
+.class-details span {
+  display: block;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.class-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.edit-btn,
+.delete-btn {
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  min-height: 25px;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: #ff9f43;
+}
+
+.edit-btn:hover {
+  background: #ff8800;
+  color: white;
+}
+
+.delete-btn {
+  background: #ff5c5c;
+}
+
+.delete-btn:hover {
+  background: #ff3b3b;
+  color: white;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .class-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .class-container {
+    padding: 14px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .class-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .class-container {
+    padding: 12px;
+  }
+
+  .page-header {
+    padding: 10px 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+  .class-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .class-container {
+    padding: 10px;
+  }
+
+  .class-card {
+    padding: 14px;
+  }
+
+  .student-total strong {
+    font-size: 26px;
+  }
+
+  .class-actions {
+    gap: 8px;
+  }
+
+  .edit-btn,
+  .delete-btn {
+    min-height: 30px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .class-container {
+    padding: 8px;
+  }
+
+  .class-card {
+    padding: 10px;
+  }
+
+  .class-card-content {
+    gap: 5px;
+  }
+
+  .class-details {
+    font-size: 11px;
+  }
+}

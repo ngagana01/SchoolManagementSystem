@@ -1,0 +1,200 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.student-attendance-page,
+.student-attendance-page * {
+  box-sizing: border-box;
+}
+
+.student-attendance-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+}
+
+/* =========================================
+   PAGE TITLE - ORIGINAL DESIGN
+========================================= */
+
+.student-attendance-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  margin-bottom: 15px;
+  padding: 10px 20px;
+  color: white;
+  background: linear-gradient(90deg, #5736b6, #704bd4);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.student-attendance-heading strong {
+  font-weight: 600;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.student-attendance-form-card {
+  width: 100%;
+  max-width: 430px;
+  margin: 22px auto 30px;
+  overflow: hidden;
+  background: #f8f5ff;
+  border: 1px solid #dfd0ff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(75, 47, 130, 0.04);
+}
+
+.student-attendance-form-title {
+  padding: 12px 15px;
+  background: #aa8aff;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.student-attendance-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 28px 25px;
+}
+
+.student-attendance-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.student-attendance-field label {
+  color: #5538a9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.student-attendance-field input,
+.student-attendance-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 37px;
+  padding: 8px 12px;
+  background: white;
+  color: #333;
+  border: 1px solid #a995dc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+}
+
+.student-attendance-field input:focus,
+.student-attendance-field select:focus {
+  border-color: #7650db;
+  box-shadow: 0 0 0 2px rgba(118, 80, 219, 0.1);
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.student-attendance-submit {
+  align-self: center;
+  min-width: 95px;
+  margin-top: 5px;
+  padding: 9px 18px;
+  color: white;
+  background: #5277ff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.student-attendance-submit:hover {
+  background: #3c60e8;
+}
+
+.student-attendance-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.student-attendance-error {
+  padding: 10px;
+  color: #9d2727;
+  background: #ffeded;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .student-attendance-form-card {
+    margin-top: 18px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .student-attendance-heading {
+    padding: 10px 15px;
+  }
+
+  .student-attendance-form-card {
+    max-width: 430px;
+    margin: 18px auto 25px;
+  }
+
+  .student-attendance-form {
+    padding: 20px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-attendance-heading {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .student-attendance-form-card {
+    width: 100%;
+    margin: 15px auto 20px;
+  }
+
+  .student-attendance-form-title {
+    font-size: 15px;
+  }
+
+  .student-attendance-form {
+    padding: 18px 15px;
+    gap: 14px;
+  }
+}

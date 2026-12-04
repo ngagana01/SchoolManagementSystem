@@ -1,0 +1,274 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.fees-structure-page,
+.fees-structure-page * {
+  box-sizing: border-box;
+}
+
+.fees-structure-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI", sans-serif;
+  color: #333;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.fees-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 20px;
+  margin-bottom: 15px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #5634a8, #7048d4);
+  border-radius: 4px;
+}
+
+/* =========================================
+   FEES FORM CARD
+========================================= */
+
+.fees-form-card {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: white;
+  border: 1px solid #e7e0f5;
+  border-radius: 8px;
+}
+
+.fees-form-card h3 {
+  margin: 0 0 20px;
+  color: #6b36b8;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.fees-form-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.fees-form-group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fees-form-group label {
+  color: #333;
+  font-size: 12px;
+}
+
+.fees-form-group input,
+.fees-form-group select {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #b7a2ed;
+  border-radius: 7px;
+  background: white;
+  outline: none;
+  color: #333;
+  font-size: 12px;
+}
+
+.fees-form-group input:focus,
+.fees-form-group select:focus {
+  border-color: #7048d4;
+  box-shadow: 0 0 0 2px rgba(112, 72, 212, 0.12);
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.fees-submit-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.fees-submit-button {
+  min-height: 36px;
+  padding: 9px 22px;
+  color: white;
+  background: #526fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.fees-submit-button:hover {
+  background: #3d59e5;
+}
+
+.fees-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   FEES TABLE CARD
+========================================= */
+
+.fees-table-card {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.fees-search {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 8px 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ded9eb;
+  border-radius: 5px;
+  outline: none;
+  font-size: 12px;
+}
+
+.fees-search:focus {
+  border-color: #7048d4;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.fees-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.fees-table {
+  width: 100%;
+  min-width: 550px;
+  margin-bottom: 0;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+
+.fees-table thead th {
+  padding: 12px;
+  color: #40345c;
+  background: #f0eaff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fees-table tbody td {
+  padding: 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid #eeeaf5;
+}
+
+.fees-empty-message {
+  padding: 25px !important;
+  color: #777;
+  text-align: center;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+  .fees-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .fees-form-card,
+  .fees-table-card {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .fees-page-header {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .fees-form-fields {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .fees-form-card,
+  .fees-table-card {
+    padding: 15px;
+  }
+
+  .fees-submit-container {
+    justify-content: center;
+  }
+
+  .fees-submit-button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .fees-page-header {
+    margin-bottom: 12px;
+    padding: 10px;
+  }
+
+  .fees-form-card,
+  .fees-table-card {
+    padding: 12px;
+    border-radius: 6px;
+  }
+
+  .fees-form-card h3 {
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+
+  .fees-table {
+    min-width: 500px;
+  }
+}

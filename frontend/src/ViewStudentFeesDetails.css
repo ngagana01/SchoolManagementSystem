@@ -1,0 +1,323 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.student-fees-page,
+.student-fees-page * {
+  box-sizing: border-box;
+}
+
+.student-fees-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+/* =========================================
+   PURPLE PAGE HEADING
+========================================= */
+
+.student-fees-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 20px;
+  margin-bottom: 15px;
+  background: linear-gradient(90deg, #5634a8, #7048d4);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.student-fees-heading i {
+  font-size: 15px;
+}
+
+/* =========================================
+   FILTER SECTION
+========================================= */
+
+.student-fees-filter-card {
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 20px;
+  background: transparent;
+}
+
+.student-fees-filter-card h6 {
+  margin: 0 0 12px;
+  color: #222;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.student-fees-filter-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: end;
+}
+
+.student-fees-filter-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.student-fees-filter-field label {
+  color: #333;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.student-fees-filter-field .form-control,
+.student-fees-filter-field .form-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 5px 9px;
+  border: 1px solid #d7d7d7;
+  border-radius: 5px;
+  background-color: #fff;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.student-fees-filter-field .form-control:focus,
+.student-fees-filter-field .form-select:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1);
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.student-fees-submit {
+  grid-column: 3;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  margin-top: -3px;
+}
+
+.student-fees-submit-btn {
+  min-width: 90px;
+  min-height: 36px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #0789f9;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.student-fees-submit-btn:hover {
+  background: #0875d1;
+}
+
+.student-fees-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   TABLE CARD
+========================================= */
+
+.student-fees-table-card {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  background: #fff;
+  border-radius: 7px;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.student-fees-search {
+  position: relative;
+  width: 180px;
+  max-width: 100%;
+  margin: 0 0 10px;
+}
+
+.student-fees-search input {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 30px 7px 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+  font-size: 11px;
+  box-shadow: none;
+}
+
+.student-fees-search input:focus {
+  border-color: #8b5cf6;
+}
+
+.student-fees-search i {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: #333;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* =========================================
+   STATUS MESSAGE
+========================================= */
+
+.student-fees-status {
+  padding: 20px 10px;
+  color: #666;
+  font-size: 13px;
+}
+
+/* =========================================
+   STUDENT TABLE
+========================================= */
+
+.student-fees-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.student-fees-table {
+  width: 100%;
+  min-width: 650px;
+  margin-bottom: 0;
+  vertical-align: middle;
+  font-size: 11px;
+}
+
+.student-fees-table thead th {
+  padding: 10px 9px;
+  background: #f0f3ff;
+  color: #51439a;
+  border-bottom: none;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.student-fees-table tbody td {
+  padding: 10px 9px;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.student-fees-table tbody tr:hover {
+  background: #faf9ff;
+}
+
+/* =========================================
+   VIEW BUTTON
+========================================= */
+
+.student-fees-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #555;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.student-fees-view-btn:hover {
+  color: #713bd1;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+  .student-fees-filter-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-fees-submit {
+    grid-column: 2;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .student-fees-heading {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .student-fees-filter-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .student-fees-submit {
+    grid-column: 1;
+    justify-content: flex-start;
+    margin-top: 0;
+  }
+
+  .student-fees-submit-btn {
+    width: 100%;
+  }
+
+  .student-fees-search {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .student-fees-heading {
+    margin-bottom: 12px;
+    padding: 10px;
+  }
+
+  .student-fees-filter-card {
+    padding-bottom: 15px;
+  }
+
+  .student-fees-table {
+    min-width: 600px;
+  }
+
+  .student-fees-status {
+    padding: 16px 8px;
+    font-size: 12px;
+  }
+}

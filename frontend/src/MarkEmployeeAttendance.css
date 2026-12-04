@@ -1,0 +1,468 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.mark-employee-attendance-page,
+.mark-employee-attendance-page * {
+  box-sizing: border-box;
+}
+
+.mark-employee-attendance-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.mark-attendance-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  margin-bottom: 15px;
+  padding: 10px 20px;
+  color: white;
+  background: linear-gradient(90deg, #5736b6, #704bd4);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.mark-attendance-heading strong {
+  font-weight: 600;
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.mark-attendance-card {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 12px 12px;
+  background: white;
+  border: 1px solid #e5e0ef;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(75, 47, 130, 0.05);
+}
+
+/* =========================================
+   TITLE AND DATE
+========================================= */
+
+.mark-attendance-title-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.mark-attendance-title-row h2 {
+  margin: 0;
+  color: #86249a;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.mark-attendance-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mark-attendance-date input {
+  width: 145px;
+  max-width: 100%;
+  padding: 4px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #333;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mark-attendance-date span {
+  color: #555;
+  font-size: 11px;
+}
+
+/* =========================================
+   ATTENDANCE LEGEND
+========================================= */
+
+.mark-attendance-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.mark-attendance-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+}
+
+.mark-attendance-legend b {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  color: white;
+  font-size: 8px;
+}
+
+.legend-p {
+  background: #16b879;
+}
+
+.legend-l {
+  background: #e9bd24;
+}
+
+.legend-a {
+  background: #ed3948;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.mark-attendance-alert {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.mark-attendance-alert.error {
+  color: #9d2727;
+  background: #ffeded;
+}
+
+.mark-attendance-alert.success {
+  color: #176a38;
+  background: #e8f8ee;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.mark-attendance-search {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.mark-attendance-search input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 8px 35px 8px 12px;
+  border: 1px solid #dcd8e5;
+  border-radius: 4px;
+  outline: none;
+  font-size: 12px;
+}
+
+.mark-attendance-search input:focus {
+  border-color: #7650db;
+  box-shadow: 0 0 0 2px rgba(118, 80, 219, 0.08);
+}
+
+.mark-attendance-search i {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  color: #777;
+  font-size: 13px;
+}
+
+/* =========================================
+   ATTENDANCE TABLE
+========================================= */
+
+.mark-attendance-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mark-attendance-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.mark-attendance-table thead {
+  background: #f2edfc;
+}
+
+.mark-attendance-table th {
+  height: 38px;
+  padding: 10px 12px;
+  color: #343044;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mark-attendance-table td {
+  height: 42px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #eeeaf2;
+  color: #555;
+  white-space: nowrap;
+}
+
+.mark-attendance-table tbody tr:hover {
+  background: #faf9fd;
+}
+
+.mark-attendance-empty {
+  padding: 25px !important;
+  text-align: center;
+  color: #888 !important;
+}
+
+/* =========================================
+   STATUS CONTROLS
+========================================= */
+
+.mark-attendance-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mark-status-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  background: white;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.mark-status-btn.present {
+  color: #12a875;
+}
+
+.mark-status-btn.leave {
+  color: #c69b00;
+}
+
+.mark-status-btn.absent {
+  color: #e32f42;
+}
+
+.mark-status-btn.present.selected {
+  color: white;
+  background: #16b879;
+  border-color: #16b879;
+}
+
+.mark-status-btn.leave.selected {
+  color: white;
+  background: #e2b71c;
+  border-color: #e2b71c;
+}
+
+.mark-status-btn.absent.selected {
+  color: white;
+  background: #ed3948;
+  border-color: #ed3948;
+}
+
+.mark-status-btn:hover {
+  transform: scale(1.08);
+}
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.mark-attendance-save-btn {
+  padding: 5px 9px;
+  border: none;
+  border-radius: 3px;
+  background: #5575ff;
+  color: white;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mark-attendance-save-btn:hover {
+  background: #365cf0;
+}
+
+.mark-attendance-save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mark-attendance-saved {
+  color: #15945b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.mark-attendance-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+  padding: 12px 5px 2px;
+  color: #666;
+  font-size: 11px;
+}
+
+.mark-attendance-rows {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mark-attendance-rows select {
+  min-height: 27px;
+  padding: 4px 6px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  background: white;
+  font-size: 11px;
+}
+
+.mark-attendance-page-info {
+  white-space: nowrap;
+}
+
+.mark-attendance-pagination button {
+  width: 25px;
+  height: 25px;
+  border: none;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+}
+
+.mark-attendance-pagination button:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   NO DATE MESSAGE
+========================================= */
+
+.mark-attendance-no-date {
+  width: 100%;
+  max-width: 430px;
+  margin: 40px auto;
+  padding: 30px 20px;
+  border: 1px solid #dfd0ff;
+  border-radius: 10px;
+  background: white;
+  text-align: center;
+}
+
+.mark-attendance-no-date h3 {
+  color: #5638ac;
+  font-size: 18px;
+}
+
+.mark-attendance-no-date p {
+  color: #777;
+  font-size: 13px;
+}
+
+.mark-attendance-no-date button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #5575ff;
+  color: white;
+  cursor: pointer;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .mark-attendance-card {
+    padding: 14px 8px;
+  }
+
+  .mark-attendance-title-row {
+    gap: 10px;
+  }
+
+  .mark-attendance-pagination {
+    justify-content: center;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .mark-attendance-heading {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .mark-attendance-title-row h2 {
+    font-size: 17px;
+  }
+
+  .mark-attendance-date {
+    justify-content: center;
+  }
+
+  .mark-attendance-legend {
+    gap: 8px 12px;
+  }
+
+  .mark-attendance-no-date {
+    margin: 25px auto;
+    padding: 22px 15px;
+  }
+}

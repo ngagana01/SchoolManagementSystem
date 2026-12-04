@@ -1,0 +1,239 @@
+
+.my-marks-page {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+.my-marks-filter-card,
+.my-marks-table-card {
+  width: 100%;
+  min-width: 0;
+  margin-top: 20px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e7e2ef;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(50, 30, 80, 0.06);
+}
+
+.my-marks-filter-heading,
+.my-marks-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.my-marks-filter-heading h3,
+.my-marks-table-heading h3 {
+  margin: 0;
+  color: #43266f;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.my-marks-filter-heading button {
+  padding: 8px 13px;
+  color: #5736b6;
+  background: #f2eef9;
+  border: 1px solid #ded4f0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.my-marks-filter-heading button:hover {
+  background: #e8e0f5;
+}
+
+.my-marks-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 1fr));
+  gap: 18px;
+}
+
+.my-marks-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.my-marks-field label {
+  color: #383044;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.my-marks-field select {
+  width: 100%;
+  height: 42px;
+  padding: 0 10px;
+  color: #333;
+  background: #fff;
+  border: 1px solid #d6cfe1;
+  border-radius: 6px;
+  outline: none;
+  font-size: 13px;
+}
+
+.my-marks-field select:focus {
+  border-color: #704bd4;
+  box-shadow: 0 0 0 2px rgba(112, 75, 212, 0.12);
+}
+
+.my-marks-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.my-marks-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: #f7f4fc;
+  border: 1px solid #eee8f7;
+  border-radius: 8px;
+}
+
+.my-marks-summary-card span {
+  color: #71687d;
+  font-size: 12px;
+}
+
+.my-marks-summary-card strong {
+  color: #43266f;
+  font-size: 21px;
+}
+
+.my-marks-table-heading {
+  margin-bottom: 15px;
+}
+
+.my-marks-table-heading span {
+  color: #71687d;
+  font-size: 12px;
+}
+
+.my-marks-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.my-marks-table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.my-marks-table th {
+  padding: 13px 11px;
+  color: #fff;
+  background: #5736b6;
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.my-marks-table td {
+  padding: 12px 11px;
+  color: #393342;
+  border-bottom: 1px solid #eeeaf3;
+  vertical-align: middle;
+}
+
+.my-marks-table tbody tr:nth-child(even) {
+  background: #faf9fc;
+}
+
+.my-marks-table tbody tr:hover {
+  background: #f2eef9;
+}
+
+.my-marks-obtained {
+  color: #43266f !important;
+  font-weight: 700;
+}
+
+.my-marks-message,
+.my-marks-empty,
+.my-marks-no-results,
+.my-marks-error {
+  margin-top: 20px;
+  padding: 25px 15px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.my-marks-message,
+.my-marks-no-results {
+  color: #71687d;
+  background: #faf9fc;
+}
+
+.my-marks-empty {
+  color: #71687d;
+  background: #fff;
+  border: 1px solid #e7e2ef;
+}
+
+.my-marks-empty i {
+  display: block;
+  margin-bottom: 12px;
+  color: #704bd4;
+  font-size: 38px;
+}
+
+.my-marks-empty h3 {
+  margin: 0 0 8px;
+  color: #43266f;
+  font-size: 18px;
+}
+
+.my-marks-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.my-marks-error {
+  color: #b42318;
+  background: #fff1f0;
+  border: 1px solid #ffd5d2;
+}
+
+@media (max-width: 1000px) {
+  .my-marks-summary {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .my-marks-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .my-marks-filter-card,
+  .my-marks-table-card {
+    padding: 15px;
+  }
+
+  .my-marks-filter-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .my-marks-summary {
+    grid-template-columns: 1fr;
+  }
+}

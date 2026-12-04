@@ -1,0 +1,264 @@
+
+.my-attendance-page {
+  width: 100%;
+  min-height: 85vh;
+  padding-bottom: 25px;
+}
+
+.my-attendance-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.attendance-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+  border-left: 4px solid #6844c7;
+}
+
+.attendance-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee8ff;
+  color: #6844c7;
+  font-size: 23px;
+}
+
+.attendance-summary-card h3 {
+  margin: 0 0 5px;
+  font-size: 25px;
+  color: #29213b;
+}
+
+.attendance-summary-card p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.present-card {
+  border-left-color: #28a745;
+}
+
+.present-card .attendance-card-icon {
+  color: #28a745;
+  background: #e5f7e9;
+}
+
+.absent-card {
+  border-left-color: #dc3545;
+}
+
+.absent-card .attendance-card-icon {
+  color: #dc3545;
+  background: #fde8eb;
+}
+
+.leave-card {
+  border-left-color: #e5a000;
+}
+
+.leave-card .attendance-card-icon {
+  color: #d49300;
+  background: #fff4d8;
+}
+
+.attendance-percentage-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 25px;
+  margin-bottom: 22px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.attendance-percentage-card h3 {
+  margin: 0 0 5px;
+  color: #39244f;
+  font-size: 18px;
+}
+
+.attendance-percentage-card p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.attendance-percentage-card strong {
+  color: #6844c7;
+  font-size: 30px;
+}
+
+.my-attendance-table-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.my-attendance-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.my-attendance-table-heading h3 {
+  margin: 0 0 5px;
+  color: #39244f;
+  font-size: 19px;
+}
+
+.my-attendance-table-heading p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.my-attendance-table-heading span {
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #eee8ff;
+  color: #6844c7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.my-attendance-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.my-attendance-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.my-attendance-table th {
+  padding: 13px;
+  background: #f3efff;
+  color: #49316d;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.my-attendance-table td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #eee;
+  color: #555;
+  font-size: 13px;
+}
+
+.my-attendance-table tbody tr:hover {
+  background: #faf8ff;
+}
+
+.attendance-status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.attendance-status-badge.present {
+  color: #198754;
+  background: #e4f5ea;
+}
+
+.attendance-status-badge.absent {
+  color: #dc3545;
+  background: #fde8eb;
+}
+
+.attendance-status-badge.leave {
+  color: #b77b00;
+  background: #fff3d6;
+}
+
+.my-attendance-empty {
+  padding: 45px 15px;
+  text-align: center;
+}
+
+.my-attendance-empty i {
+  font-size: 42px;
+  color: #9276d2;
+}
+
+.my-attendance-empty h4 {
+  margin: 12px 0 7px;
+  color: #39244f;
+}
+
+.my-attendance-empty p {
+  color: #777;
+  font-size: 13px;
+}
+
+.my-attendance-message,
+.my-attendance-error {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 7px;
+}
+
+.my-attendance-message {
+  background: #f3efff;
+  color: #6844c7;
+}
+
+.my-attendance-error {
+  background: #fde8eb;
+  color: #dc3545;
+}
+
+@media (max-width: 1024px) {
+  .my-attendance-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .my-attendance-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .attendance-summary-card {
+    padding: 16px;
+  }
+
+  .attendance-percentage-card {
+    padding: 17px;
+  }
+
+  .attendance-percentage-card strong {
+    font-size: 24px;
+  }
+
+  .my-attendance-table-card {
+    padding: 14px;
+  }
+
+  .my-attendance-table-heading {
+    align-items: flex-start;
+  }
+}

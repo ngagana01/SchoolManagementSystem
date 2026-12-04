@@ -1,0 +1,245 @@
+
+.student-fee-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.student-fee-actions .btn {
+  min-height: 42px;
+  padding: 9px 18px;
+  font-weight: 500;
+  border-radius: 7px;
+}
+
+.student-fee-details-page {
+  width: 100%;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.student-fee-details-page .table {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+.student-fee-details-page .table thead th {
+  padding: 13px 12px;
+  color: #51417e;
+  background: #f4f1fc;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.student-fee-details-page .table tbody td,
+.student-fee-details-page .table tfoot th {
+  padding: 13px 12px;
+  white-space: nowrap;
+}
+
+
+.student-fee-details-page {
+  min-height: 100vh;
+  padding: 25px ;
+  background: #f6f7fc;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.student-fee-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 22px ;
+  margin-bottom: 22px;
+  color: #fff;
+  background: #5d35c4;
+  border-radius: 8px;
+  
+}
+
+.student-fee-header h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.student-fee-header p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.student-info-card,
+.fee-details-card {
+  padding: 22px;
+  margin-bottom: 22px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+}
+
+.student-info-card h5,
+.fee-details-card h5 {
+  margin-bottom: 20px;
+  color: #33245f;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.detail-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #777;
+  font-size: 13px;
+}
+
+.student-info-card strong {
+  display: block;
+  color: #28243a;
+  font-size: 14px;
+}
+
+.fee-year-filter {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  max-width: 350px;
+  margin-bottom: 22px;
+}
+
+.fee-year-filter .form-label {
+  flex-shrink: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+.fee-summary-row {
+  margin-bottom: 22px;
+}
+
+.fee-summary-card {
+  height: 100%;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+}
+
+.fee-summary-card span {
+  display: block;
+  margin-bottom: 10px;
+  color: #737080;
+  font-size: 13px;
+}
+
+.fee-summary-card h4 {
+  margin: 0;
+  color: #4f32a7;
+  font-size: 22px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.student-fee-details-page .table {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+.student-fee-details-page .table thead th {
+  padding: 13px 12px;
+  color: #51417e;
+  background: #f4f1fc;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.student-fee-details-page .table tbody td,
+.student-fee-details-page .table tfoot th {
+  padding: 13px 12px;
+  white-space: nowrap;
+}
+
+.student-fee-details-page .table tfoot {
+  background: #f7f5fc;
+}
+
+.balance-pending {
+  color: #c17b00;
+  font-weight: 600;
+}
+
+.balance-paid {
+  color: #168348;
+  font-weight: 600;
+}
+
+.student-fee-details-page .form-label {
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.student-fee-details-page .form-control,
+.student-fee-details-page .form-select {
+  min-height: 42px;
+  border-color: #dedee8;
+  font-size: 14px;
+}
+
+.student-fee-details-page .form-control:focus,
+.student-fee-details-page .form-select:focus {
+  border-color: #5d35c4;
+  box-shadow: 0 0 0 0.2rem rgba(93, 53, 196, 0.12);
+}
+
+.student-fee-details-page .btn-primary {
+  padding: 10px 20px;
+  background: #5d35c4;
+  border-color: #5d35c4;
+}
+
+.student-fee-details-page .btn-primary:hover {
+  background: #4826a2;
+  border-color: #4826a2;
+}
+
+@media (max-width: 768px) {
+  .student-fee-details-page {
+    padding: 14px;
+  }
+
+  .student-fee-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .student-fee-header h2 {
+    font-size: 19px;
+  }
+
+  .student-info-card,
+  .fee-details-card {
+    padding: 16px;
+  }
+
+  .fee-year-filter {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .fee-year-filter .form-select {
+    width: 100%;
+  }
+}
+@media (max-width: 768px) {
+  .student-fee-actions {
+    justify-content: flex-start;
+  }
+
+  .student-fee-actions .btn {
+    flex: 1;
+  }
+}
