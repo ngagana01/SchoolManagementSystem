@@ -426,6 +426,8 @@ import ForgotPassword from "./ForgotPassword";
 import AddExpense from "./AddExpense";
 import ViewExpenses from "./ViewExpenses";
 import EditBook from "./EditBook";
+import Notifications from "./Notifications";
+import SendNotification from "./SendNotification";
 
 // ========================================
 // ROLE GROUPS
@@ -558,6 +560,15 @@ function App() {
           path="/dashboard"
           element={protect(<Dashboard />)}
         />
+        {/* Notifications - All login roles */}
+<Route
+  path="/notifications"
+  element={protect(<Notifications />, ALL_ROLES)}
+/>
+<Route
+  path="/send-notification"
+  element={protect(<SendNotification />, ["admin"])}
+/>
 
         {/* ==================================
             CLASS MANAGEMENT

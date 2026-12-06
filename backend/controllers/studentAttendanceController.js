@@ -2,6 +2,7 @@
 const StudentAttendance = require("../models/StudentAttendance");
 const Student = require("../models/Student");
 const Subject = require("../models/Subject");
+const Notification = require("../models/Notification");
 
 // Get classes and sections assigned to a teacher
 const getTeacherAssignments = async (teacherId) => {
@@ -49,7 +50,7 @@ const isValidDate = (date) => {
   );
 };
 
-// Add or update student attendance
+
 exports.saveStudentAttendance = async (req, res) => {
   try {
     const {
@@ -74,8 +75,7 @@ exports.saveStudentAttendance = async (req, res) => {
       });
     }
 
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-        Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
+    if (!isValidDate(date)) {
       return res.status(400).json({
         success: false,
         message: "Invalid attendance date.",
@@ -100,24 +100,32 @@ exports.saveStudentAttendance = async (req, res) => {
         message: "Student does not belong to this class and section.",
       });
     }
-    // Teachers can mark attendance only for their assigned classes
-if (String(req.user.role).toLowerCase() === "teacher") {
-  const assignments = await getTeacherAssignments(req.user._id);
 
-  const isAssigned = assignments.some(
-    (item) =>
-      String(item.className) === String(student.currentClass) &&
-      String(item.section) === String(student.section)
-  );
+    // Teachers can mark attendance only for assigned classes
+    if (String(req.user.role).toLowerCase() === "teacher") {
+      const assignments = await getTeacherAssignments(req.user._id);
 
-  if (!isAssigned) {
-    return res.status(403).json({
-      success: false,
-      message: "You are not assigned to this student's class.",
+      const isAssigned = assignments.some(
+        (item) =>
+          String(item.className) === String(student.currentClass) &&
+          String(item.section) === String(student.section)
+      );
+
+      if (!isAssigned) {
+        return res.status(403).json({
+          success: false,
+          message: "You are not assigned to this student's class.",
+        });
+      }
+    }
+
+    // Check whether attendance already exists
+    const existingRecord = await StudentAttendance.findOne({
+      student: studentId,
+      date,
     });
-  }
-}
 
+    // Save attendance
     const record = await StudentAttendance.findOneAndUpdate(
       { student: studentId, date },
       {
@@ -135,11 +143,52 @@ if (String(req.user.role).toLowerCase() === "teacher") {
       }
     );
 
+    // ========================================
+    // CREATE STUDENT ATTENDANCE NOTIFICATION
+    // ========================================
+
+    const isNewAttendance = !existingRecord;
+
+    const statusChanged =
+      existingRecord &&
+      existingRecord.status !== status;
+
+    if (
+      student.user &&
+      (isNewAttendance || statusChanged)
+    ) {
+      try {
+        const formattedDate = new Date(
+          `${date}T00:00:00`
+        ).toLocaleDateString("en-IN");
+
+        await Notification.create({
+          recipient: student.user,
+          sender: req.user._id,
+          title: "Attendance Updated",
+          message: `Your attendance for ${formattedDate} has been marked ${status}.`,
+          type: "Attendance",
+          link: "/my-attendance",
+        });
+
+        console.log(
+          `Attendance notification created for student ${student.studentId}`
+        );
+      } catch (notificationError) {
+        // Attendance should remain saved even if notification fails
+        console.error(
+          "Attendance notification error:",
+          notificationError
+        );
+      }
+    }
+
     return res.status(200).json({
       success: true,
       message: "Student attendance saved successfully.",
       data: record,
     });
+
   } catch (error) {
     console.error("Save student attendance error:", error);
 
@@ -149,6 +198,7 @@ if (String(req.user.role).toLowerCase() === "teacher") {
     });
   }
 };
+
 
 // Get attendance by date, class and section
 

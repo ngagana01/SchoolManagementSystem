@@ -5,6 +5,7 @@ const StudentMarks = require("../models/StudentMarks");
 const Student = require("../models/Student");
 const Subject = require("../models/Subject");
 const Exam = require("../models/Exam");
+const Notification = require("../models/Notification");
 // ==========================================
 // HELPER: Check teacher's subject assignment
 // ==========================================
@@ -286,6 +287,7 @@ exports.getTeacherMarks = async (req, res) => {
 // 4. PUBLISH STUDENT MARKS
 // ==========================================
 
+
 exports.publishStudentMarks = async (req, res) => {
   try {
     const { id } = req.params;
@@ -313,7 +315,7 @@ exports.publishStudentMarks = async (req, res) => {
       });
     }
 
-    // Verify that the teacher still owns this subject assignment.
+    // Verify teacher's subject assignment
     const subject = await checkTeacherAssignment(
       req.user._id,
       marks.className,
@@ -328,16 +330,53 @@ exports.publishStudentMarks = async (req, res) => {
       });
     }
 
+    // Avoid duplicate notifications on repeated publish requests
+    const wasAlreadyPublished = marks.isPublished;
+
     marks.isPublished = true;
     marks.publishedAt = new Date();
 
     await marks.save();
+
+    // ========================================
+    // SEND NOTIFICATION TO STUDENT
+    // ========================================
+
+    if (!wasAlreadyPublished) {
+      try {
+        const student = await Student.findById(
+          marks.student
+        ).select("user studentId");
+
+        if (student && student.user) {
+          await Notification.create({
+            recipient: student.user,
+            sender: req.user._id,
+            title: "Examination Marks Published",
+            message: `Your marks for ${marks.subjectName} in the ${marks.examName} examination have been published. Please check your My Marks page.`,
+            type: "Marks",
+            link: "/my-marks",
+          });
+
+          console.log(
+            `Marks notification created for student ${student.studentId}`
+          );
+        }
+      } catch (notificationError) {
+        // Publishing must succeed even if notification fails
+        console.error(
+          "Marks notification error:",
+          notificationError
+        );
+      }
+    }
 
     return res.status(200).json({
       success: true,
       message: "Student marks published successfully",
       data: marks,
     });
+
   } catch (error) {
     console.error("Publish student marks error:", error);
 
@@ -347,6 +386,7 @@ exports.publishStudentMarks = async (req, res) => {
     });
   }
 };
+
 
 // ==========================================
 // 5. GET LOGGED-IN STUDENT'S PUBLISHED MARKS

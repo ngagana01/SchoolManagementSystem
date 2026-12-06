@@ -1,6 +1,6 @@
 
 import React, { useRef, useLayoutEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, NavLink } from "react-router-dom";
 import "./Sidebar.css";
 
 function Sidebar({ isOpen, onClose }) {
@@ -622,6 +622,12 @@ if (isTeacher) {
 </Link>
           </>
         )}
+        {user?.role?.toLowerCase() === "admin" && (
+  <NavLink to="/send-notification" className="sidebar-item">
+    <i className="bi bi-bell"></i>
+    <span>Send Notification</span>
+  </NavLink>
+)}
 
         {/* User Profile - All Roles */}
         <Link to="/user-profile" className="sidebar-item">

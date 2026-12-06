@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const Student = require("../models/Student");
 const StudentFeeAssignment = require("../models/StudentFeeAssignment");
 const FeesStructure = require("../models/FeesStructure");
+const Notification = require("../models/Notification");
 
 // Create a fee assignment for an individual student
 const createStudentFeeAssignment = async (req, res) => {
@@ -161,6 +162,39 @@ const createStudentFeeAssignment = async (req, res) => {
       discountReason: discountReason || "",
       dueDate: dueDate || undefined,
     });
+
+// ========================================
+// SEND FEE NOTIFICATION TO STUDENT
+// ========================================
+
+if (studentRecord.user) {
+  try {
+    const formattedAmount = finalAmount.toLocaleString("en-IN");
+
+    const message =
+      `A new ${feeType} of ₹${formattedAmount} has been assigned to your account for academic year ${year}. Please check your My Fees page.`;
+
+    await Notification.create({
+      recipient: studentRecord.user,
+      sender: req.user._id,
+      title: "New Fee Assigned",
+      message,
+      type: "Fees",
+      link: "/my-fees",
+    });
+
+    console.log(
+      `Fee notification created for student ${studentRecord.studentId}`
+    );
+  } catch (notificationError) {
+    // Do not undo a successful fee assignment
+    console.error(
+      "Fee notification error:",
+      notificationError
+    );
+  }
+}
+
 
     return res.status(201).json({
       success: true,

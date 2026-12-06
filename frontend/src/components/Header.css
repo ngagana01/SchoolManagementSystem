@@ -227,3 +227,160 @@
     height: 28px;
   }
 }
+
+/* NOTIFICATION */
+
+.notification-wrapper {
+  position: relative;
+}
+
+.notification {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #5d35c4;
+  font-size: 21px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.notification-count {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 20px;
+  background: #ff4d55;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* NOTIFICATION DROPDOWN */
+
+.notification-dropdown {
+  position: absolute;
+  top: 42px;
+  right: -10px;
+  width: 340px;
+  max-width: calc(100vw - 30px);
+  background: white;
+  border: 1px solid #e8e2f1;
+  border-radius: 10px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+  font-size: 14px;
+}
+
+.notification-header span {
+  color: #5d35c4;
+  font-size: 11px;
+}
+
+.notification-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  border: none;
+  border-bottom: 1px solid #f0edf5;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notification-item:hover {
+  background: #f8f5ff;
+}
+
+.notification-item.unread {
+  background: #f7f3ff;
+}
+
+.notification-item-content {
+  min-width: 0;
+}
+
+.notification-item strong {
+  display: block;
+  color: #333;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.notification-item p {
+  color: #666;
+  font-size: 11px;
+  margin: 0 0 6px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.notification-item small {
+  color: #999;
+  font-size: 10px;
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #5d35c4;
+  margin-top: 5px;
+}
+
+.no-notifications {
+  padding: 25px 15px;
+  text-align: center;
+  color: #999;
+}
+
+.no-notifications i {
+  font-size: 25px;
+  color: #aaa;
+}
+
+.no-notifications p {
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+.view-all-notifications {
+  display: block;
+  padding: 13px;
+  text-align: center;
+  color: #5d35c4;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.view-all-notifications:hover {
+  background: #f7f3ff;
+}

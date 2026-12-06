@@ -1,0 +1,266 @@
+
+.notifications-page {
+  width: 100%;
+  padding-bottom: 30px;
+}
+
+.notifications-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.notifications-page-header h2 {
+  color: #333;
+  font-size: 23px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.notifications-page-header p {
+  color: #888;
+  font-size: 13px;
+  margin: 0;
+}
+
+.mark-all-read-btn {
+  background: #5d35c4;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 15px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mark-all-read-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mark-all-read-btn i {
+  margin-right: 7px;
+}
+
+.notification-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.notification-summary > div {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.notification-summary span {
+  color: #888;
+  font-size: 12px;
+}
+
+.notification-summary h3 {
+  color: #5d35c4;
+  font-size: 25px;
+  margin: 8px 0 0;
+}
+
+.notifications-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.notifications-card-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notifications-card-header h3 {
+  font-size: 15px;
+  color: #333;
+  margin: 0;
+}
+
+.notifications-card-header span {
+  color: #5d35c4;
+  font-size: 12px;
+}
+
+.notifications-empty,
+.notifications-message {
+  padding: 55px 20px;
+  text-align: center;
+  color: #999;
+}
+
+.notifications-empty i {
+  font-size: 38px;
+  color: #b7a5df;
+}
+
+.notifications-empty h4 {
+  font-size: 15px;
+  color: #555;
+  margin: 15px 0 7px;
+}
+
+.notifications-empty p {
+  font-size: 12px;
+  margin: 0;
+}
+
+.notifications-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #f0edf5;
+}
+
+.notifications-row.notification-unread {
+  background: #f9f6ff;
+}
+
+.notification-type-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #eee7ff;
+  color: #5d35c4;
+  font-size: 19px;
+}
+
+.notification-details {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.notification-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.notification-title-row h4 {
+  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.unread-label {
+  background: #eee7ff;
+  color: #5d35c4;
+  padding: 3px 7px;
+  border-radius: 10px;
+  font-size: 9px;
+}
+
+.notification-details p {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.notification-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #aaa;
+  font-size: 10px;
+}
+
+.notification-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.notification-actions button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #eee;
+  background: white;
+  color: #777;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.notification-actions button:hover {
+  color: #5d35c4;
+  border-color: #5d35c4;
+}
+
+.notifications-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px;
+}
+
+.notifications-pagination button {
+  background: #5d35c4;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 13px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.notifications-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.notifications-pagination span {
+  color: #777;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .notifications-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notification-summary {
+    gap: 10px;
+  }
+
+  .notification-summary > div {
+    padding: 14px;
+  }
+
+  .notifications-row {
+    gap: 9px;
+    padding: 14px 10px;
+  }
+
+  .notification-type-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .notification-actions {
+    flex-direction: column;
+  }
+}
