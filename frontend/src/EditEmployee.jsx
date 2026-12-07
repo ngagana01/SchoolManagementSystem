@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -9,7 +10,7 @@ import { showSuccess, showError, showWarning } from "./utils/toast";
 const API_URL = "http://localhost:5000/api/employees";
 
 const initialFormData = {
-  employeeId:"",
+  employeeId: "",
   name: "",
   role: "",
   contact: "",
@@ -31,33 +32,30 @@ function EditEmployee() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState(initialFormData);
-  const [employeeId, setEmployeeId] = useState("");
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  
 
   // Load employee information from MongoDB through the backend
   useEffect(() => {
     const fetchEmployee = async () => {
       try {
         setLoading(true);
-        
 
-        //const response = await axios.get(`${API_URL}/${id}`);
         const token = localStorage.getItem("token");
 
-if (!token) {
-  navigate("/login");
-  return;
-}
+        if (!token) {
+          navigate("/login");
+          return;
+        }
 
-const response = await axios.get(`${API_URL}/${id}`, {
-  headers: {
-    Authorization: `Bearer ${token}`,
-  },
-});
+        const response = await axios.get(`${API_URL}/${id}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
         console.log("Employee returned by backend:", response.data);
 
         const employee =
@@ -65,60 +63,44 @@ const response = await axios.get(`${API_URL}/${id}`, {
           response.data.employee ||
           response.data;
 
-        // setEmployeeId(employee.employeeId || "");
+        const values = {
+          employeeId: employee.employeeId || "",
+          name: employee.name || "",
+          role: employee.role || "",
+          contact: employee.contact || "",
 
-        // Support common alternative field names
-        const fullName =
-          employee.name ||
-          [
-            employee.firstName,
-            employee.middleName,
-            employee.lastName,
-          ]
-            .filter(Boolean)
-            .join(" ");
+          dateOfJoining: employee.dateOfJoining
+            ? String(employee.dateOfJoining).substring(0, 10)
+            : "",
 
-        
+          monthlySalary: employee.monthlySalary ?? "",
+          nationalId: employee.nationalId || "",
+          gender: employee.gender || "",
+          email: employee.email || "",
 
-const values = {
-  employeeId: employee.employeeId || "",
-  name: employee.name || "",
-  role: employee.role || "",
-  contact: employee.contact || "",
+          dateOfBirth: employee.dateOfBirth
+            ? String(employee.dateOfBirth).substring(0, 10)
+            : "",
 
-  dateOfJoining: employee.dateOfJoining
-    ? String(employee.dateOfJoining).substring(0, 10)
-    : "",
+          bloodGroup: employee.bloodGroup || "",
 
-  monthlySalary: employee.monthlySalary ?? "",
-  nationalId: employee.nationalId || "",
-  gender: employee.gender || "",
-  email: employee.email || "",
+          // Database field name -> Edit form field name
+          fatherHusbandName: employee.fatherOrHusbandName || "",
 
-  dateOfBirth: employee.dateOfBirth
-    ? String(employee.dateOfBirth).substring(0, 10)
-    : "",
+          experience: employee.experience ?? "",
+          highestQualification: employee.highestQualification || "",
+          address: employee.address || "",
+        };
 
-  bloodGroup: employee.bloodGroup || "",
-
-  // Database field name -> Edit form field name
-  fatherHusbandName: employee.fatherOrHusbandName || "",
-
-  experience: employee.experience ?? "",
-  highestQualification: employee.highestQualification || "",
-  address: employee.address || "",
-};
-
-setFormData(values);
-console.log("Mapped form values:", values);
-
+        setFormData(values);
+        console.log("Mapped form values:", values);
 
         const image =
-  employee.employeePhoto ||
-  employee.employeePicture ||
-  employee.profilePicture ||
-  employee.photo ||
-  "";
+          employee.employeePhoto ||
+          employee.employeePicture ||
+          employee.profilePicture ||
+          employee.photo ||
+          "";
 
         if (image) {
           setPreview(
@@ -128,24 +110,24 @@ console.log("Mapped form values:", values);
           );
         }
       } catch (err) {
-  console.error(
-    "Fetch Employee Error:",
-    err.response?.data || err
-  );
+        console.error(
+          "Fetch Employee Error:",
+          err.response?.data || err
+        );
 
-  showError(
-    err.response?.data?.message ||
-    "Unable to load employee details. Please check the backend."
-  );
-} finally {
-  setLoading(false);
-}
+        showError(
+          err.response?.data?.message ||
+          "Unable to load employee details. Please check the backend."
+        );
+      } finally {
+        setLoading(false);
+      }
     };
 
     if (id) {
       fetchEmployee();
     }
-  }, [id]);
+  }, [id, navigate]);
 
   // Handle changes in text fields
   const handleChange = (event) => {
@@ -178,74 +160,67 @@ console.log("Mapped form values:", values);
     showSuccess("Image selected successfully.");
   };
 
-  
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-  
-const handleSubmit = async (event) => {
-  event.preventDefault();
+    setSaving(true);
 
-  setSaving(true);
-  
+    try {
+      const token = localStorage.getItem("token");
 
-  try {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      navigate("/login");
-      return;
-    }
-
-    const data = new FormData();
-
-    Object.entries(formData).forEach(([key, value]) => {
-      if (key !== "fatherHusbandName") {
-        data.append(key, value ?? "");
+      if (!token) {
+        navigate("/login");
+        return;
       }
-    });
 
-    // Match the backend Employee model field name
-    data.append(
-      "fatherOrHusbandName",
-      formData.fatherHusbandName || ""
-    );
+      const data = new FormData();
 
-    // Match upload.single("employeePhoto") in backend
-    if (photo) {
-      data.append("employeePhoto", photo);
-    }
+      Object.entries(formData).forEach(([key, value]) => {
+        if (key !== "fatherHusbandName") {
+          data.append(key, value ?? "");
+        }
+      });
 
-    const response = await axios.put(
-      `${API_URL}/${id}`,
-      data,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+      // Match the backend Employee model field name
+      data.append(
+        "fatherOrHusbandName",
+        formData.fatherHusbandName || ""
+      );
+
+      // Match upload.single("employeePhoto") in backend
+      if (photo) {
+        data.append("employeePhoto", photo);
       }
-    );
 
-    showSuccess(
-      response.data.message || "Employee updated successfully!"
-    );
+      const response = await axios.put(
+        `${API_URL}/${id}`,
+        data,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
-    navigate("/ViewAllEmployee");
+      showSuccess(
+        response.data.message || "Employee updated successfully!"
+      );
 
-  } catch (err) {
-    console.error(
-      "Update employee error:",
-      err.response?.data || err.message
-    );
+      navigate("/ViewAllEmployee");
+    } catch (err) {
+      console.error(
+        "Update employee error:",
+        err.response?.data || err.message
+      );
 
-    showError(
-      err.response?.data?.message ||
-      "Failed to update employee."
-    );
-
-  } finally {
-    setSaving(false);
-  }
-};
-
+      showError(
+        err.response?.data?.message ||
+        "Failed to update employee."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const renderInput = (
     label,
@@ -279,19 +254,16 @@ const handleSubmit = async (event) => {
       </Layout>
     );
   }
-  
 
   return (
     <Layout>
       <div className="ee-page">
         <PageTitle
-  section="Employee"
-  title="Edit Employee"
-/>
+          section="Employee"
+          title="Edit Employee"
+        />
 
         <h2 className="ee-title">Edit Employee Form</h2>
-
-       
 
         <form className="ee-card" onSubmit={handleSubmit}>
           <h3 className="ee-section-title">
@@ -299,7 +271,7 @@ const handleSubmit = async (event) => {
           </h3>
 
           <div className="ee-grid">
-            {renderInput("Employee ID","employeeId","text",true)}
+            {renderInput("Employee ID", "employeeId", "text", true)}
             {renderInput("Name", "name", "text", true)}
 
             <div className="ee-field">
@@ -326,12 +298,14 @@ const handleSubmit = async (event) => {
             </div>
 
             {renderInput("Contact", "contact", "tel", true)}
+
             {renderInput(
               "Date of Joining",
               "dateOfJoining",
               "date",
               true
             )}
+
             {renderInput(
               "Monthly Salary",
               "monthlySalary",
@@ -340,7 +314,7 @@ const handleSubmit = async (event) => {
             )}
 
             <div className="ee-field">
-              <label htmlFor="employeePicture">
+              <label htmlFor="employeePhoto">
                 Employee Photo
               </label>
 
@@ -351,27 +325,6 @@ const handleSubmit = async (event) => {
                 className="form-control"
                 onChange={handlePhotoChange}
               />
-              
-{/* {formData.employeePhoto && (
-  <img
-    src={
-      typeof formData.employeePhoto === "string" &&
-      formData.employeePhoto.startsWith("blob:")
-        ? formData.employeePhoto
-        : typeof formData.employeePhoto === "string"
-        ? `http://localhost:5000${formData.employeePhoto}`
-        : undefined
-    }
-    alt="Employee"
-    width="120"
-    height="120"
-    style={{
-      objectFit: "cover",
-      borderRadius: "8px",
-    }}
-  />
-)} */}
-
 
               {preview && (
                 <div className="ee-preview">
@@ -409,11 +362,14 @@ const handleSubmit = async (event) => {
             {renderInput("Email", "email", "email")}
             {renderInput("Date of Birth", "dateOfBirth", "date")}
             {renderInput("Blood Group", "bloodGroup")}
+
             {renderInput(
               "Father / Husband Name",
               "fatherHusbandName"
             )}
+
             {renderInput("Experience (years)", "experience", "text")}
+
             {renderInput(
               "Highest Qualification",
               "highestQualification"

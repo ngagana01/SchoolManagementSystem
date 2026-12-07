@@ -1,6 +1,5 @@
 
-
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Layout from "./components/Layout";
 import "./EditAssignedSubject.css";
@@ -22,11 +21,7 @@ const EditAssignedSubject = () => {
   });
 
   // Fetch teachers and existing subject assignment
-  useEffect(() => {
-    fetchData();
-  }, [id]);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
 
@@ -63,7 +58,11 @@ const EditAssignedSubject = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
 
   // Class and section changes
   const handleMainChange = (e) => {
@@ -199,22 +198,18 @@ const EditAssignedSubject = () => {
   return (
     <Layout>
       <div className="edit-assigned-page">
-
         <PageTitle
           section="Subject"
           title="Edit Assigned Subject"
         />
 
         <div className="edit-assigned-content">
-
           <div className="edit-assigned-card">
-
             <div className="edit-assigned-title">
               EDIT SUBJECT
             </div>
 
             <form onSubmit={handleSubmit}>
-
               {/* CLASS */}
               <div className="mb-3">
                 <label className="custom-label">
@@ -253,9 +248,7 @@ const EditAssignedSubject = () => {
                   className="subject-block"
                   key={item._id || index}
                 >
-
                   <div className="row g-3">
-
                     {/* SUBJECT NAME */}
                     <div className="col-6">
                       <label className="custom-label">
@@ -309,7 +302,6 @@ const EditAssignedSubject = () => {
                         </small>
                       )}
                     </div>
-
                   </div>
 
                   {/* MARKS */}
@@ -345,7 +337,6 @@ const EditAssignedSubject = () => {
                       </button>
                     </div>
                   )}
-
                 </div>
               ))}
 
@@ -370,7 +361,6 @@ const EditAssignedSubject = () => {
                   Update
                 </button>
               </div>
-
             </form>
           </div>
         </div>

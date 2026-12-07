@@ -1,6 +1,6 @@
 
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useParams } from "react-router-dom";
 import Layout from "./components/Layout";
 import PageTitle from "./components/PageTitle";
@@ -26,68 +26,70 @@ function AssignmentSubmissions() {
   const [reviews, setReviews] = useState({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState("");
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+ const fetchSubmissions = useCallback(async () => {
+  try {
+    setLoading(true);
 
-  const fetchSubmissions = async () => {
-    try {
-      setLoading(true);
-      setError("");
+    const response = await api.get(
+      `/assignments/${id}/submissions`
+    );
 
-      const response = await api.get(
-        `/assignments/${id}/submissions`
-      );
+    const data = response.data?.data || [];
 
-      const data = response.data?.data || [];
+    setAssignment(response.data?.assignment || null);
+    setSubmissions(data);
+    setNotSubmitted(response.data?.notSubmitted || []);
 
-      setAssignment(response.data?.assignment || null);
-      setSubmissions(data);
-      setNotSubmitted(response.data?.notSubmitted || []);
+    setCounts({
+      total: response.data?.totalStudents || 0,
+      submitted: response.data?.submittedCount || data.length,
+      notSubmitted: response.data?.notSubmittedCount || 0,
+      evaluated: response.data?.evaluatedCount || 0,
+    });
 
-      setCounts({
-        total: response.data?.totalStudents || 0,
-        submitted: response.data?.submittedCount || data.length,
-        notSubmitted: response.data?.notSubmittedCount || 0,
-        evaluated: response.data?.evaluatedCount || 0,
-      });
+    const reviewValues = {};
 
-      const reviewValues = {};
+    data.forEach((item) => {
+      reviewValues[item._id] = {
+        marksObtained:
+          item.marksObtained === null ||
+          item.marksObtained === undefined
+            ? ""
+            : String(item.marksObtained),
 
-      data.forEach((item) => {
-        reviewValues[item._id] = {
+        teacherRemarks: item.teacherRemarks || "",
+
+        answers: (item.answers || []).map((answer) => ({
+          questionId: answer.questionId,
+
           marksObtained:
-            item.marksObtained === null ||
-            item.marksObtained === undefined
+            answer.marksObtained === null ||
+            answer.marksObtained === undefined
               ? ""
-              : String(item.marksObtained),
-          teacherRemarks: item.teacherRemarks || "",
-          answers: (item.answers || []).map((answer) => ({
-            questionId: answer.questionId,
-            marksObtained:
-              answer.marksObtained === null ||
-              answer.marksObtained === undefined
-                ? ""
-                : String(answer.marksObtained),
-            teacherRemarks: answer.teacherRemarks || "",
-          })),
-        };
-      });
+              : String(answer.marksObtained),
 
-      setReviews(reviewValues);
-    } catch (err) {
-      console.error("Fetch submissions error:", err);
-      showError(
-        err.response?.data?.message ||
+          teacherRemarks: answer.teacherRemarks || "",
+        })),
+      };
+    });
+
+    setReviews(reviewValues);
+  } catch (err) {
+    console.error("Fetch submissions error:", err);
+
+    showError(
+      err.response?.data?.message ||
         "Unable to load submissions."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+    );
+  } finally {
+    setLoading(false);
+  }
+}, [id]);
+  
 
   useEffect(() => {
-    fetchSubmissions();
-  }, [id]);
+  fetchSubmissions();
+}, [fetchSubmissions]);
 
   const handleReviewChange = (submissionId, field, value) => {
     setReviews((previous) => ({
@@ -227,10 +229,7 @@ function AssignmentSubmissions() {
       (question) => String(question._id) === String(questionId)
     );
 
-  const getAnswerForQuestion = (submission, questionId) =>
-    submission.answers?.find(
-      (answer) => String(answer.questionId) === String(questionId)
-    );
+  
 
   const getAnswerText = (question, answer) => {
     if (!answer) return "No answer";

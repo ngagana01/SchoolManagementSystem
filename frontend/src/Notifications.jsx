@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import api from "./utils/api";
@@ -15,7 +15,8 @@ function Notifications() {
 
   const navigate = useNavigate();
 
-  const fetchNotifications = async () => {
+  // Fetch notifications
+  const fetchNotifications = useCallback(async () => {
     try {
       setLoading(true);
 
@@ -31,75 +32,81 @@ function Notifications() {
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchNotifications();
   }, [page]);
 
   useEffect(() => {
-  const socket = connectSocket();
+    fetchNotifications();
+  }, [fetchNotifications]);
 
-  if (!socket) return;
+  // Real-time notifications using Socket.IO
+  useEffect(() => {
+    const socket = connectSocket();
 
-  const handleNewNotification = (notification) => {
-    setNotifications((previous) => {
-      if (previous.some((item) => item._id === notification._id)) {
-        return previous;
-      }
+    if (!socket) return;
 
-      if (page !== 1) {
-        return previous;
-      }
+    const handleNewNotification = (notification) => {
+      setNotifications((previous) => {
+        if (previous.some((item) => item._id === notification._id)) {
+          return previous;
+        }
 
-      return [notification, ...previous].slice(0, 10);
-    });
+        if (page !== 1) {
+          return previous;
+        }
 
-    setUnreadCount((count) =>
-      notification.isRead ? count : count + 1
-    );
-  };
+        return [notification, ...previous].slice(0, 10);
+      });
 
-  const handleNotificationUpdate = (data) => {
-    if (data.action === "read") {
-      setNotifications((previous) =>
-        previous.map((item) =>
-          item._id === data.notificationId
-            ? { ...item, isRead: true }
-            : item
-        )
+      setUnreadCount((count) =>
+        notification.isRead ? count : count + 1
       );
+    };
 
-      setUnreadCount((count) => Math.max(0, count - 1));
-    }
+    const handleNotificationUpdate = (data) => {
+      if (data.action === "read") {
+        setNotifications((previous) =>
+          previous.map((item) =>
+            item._id === data.notificationId
+              ? { ...item, isRead: true }
+              : item
+          )
+        );
 
-    if (data.action === "readAll") {
-      setNotifications((previous) =>
-        previous.map((item) => ({ ...item, isRead: true }))
-      );
-
-      setUnreadCount(0);
-    }
-
-    if (data.action === "delete") {
-      setNotifications((previous) =>
-        previous.filter((item) => item._id !== data.notificationId)
-      );
-
-      if (data.wasUnread) {
         setUnreadCount((count) => Math.max(0, count - 1));
       }
-    }
-  };
 
-  socket.on("notification:new", handleNewNotification);
-  socket.on("notification:update", handleNotificationUpdate);
+      if (data.action === "readAll") {
+        setNotifications((previous) =>
+          previous.map((item) => ({
+            ...item,
+            isRead: true,
+          }))
+        );
 
-  return () => {
-    socket.off("notification:new", handleNewNotification);
-    socket.off("notification:update", handleNotificationUpdate);
-  };
-}, [page]);
+        setUnreadCount(0);
+      }
+
+      if (data.action === "delete") {
+        setNotifications((previous) =>
+          previous.filter(
+            (item) => item._id !== data.notificationId
+          )
+        );
+
+        if (data.wasUnread) {
+          setUnreadCount((count) => Math.max(0, count - 1));
+        }
+      }
+    };
+
+    socket.on("notification:new", handleNewNotification);
+    socket.on("notification:update", handleNotificationUpdate);
+
+    return () => {
+      socket.off("notification:new", handleNewNotification);
+      socket.off("notification:update", handleNotificationUpdate);
+    };
+  }, [page]);
 
   // Mark one notification as read
   const handleMarkAsRead = async (id) => {
@@ -176,7 +183,6 @@ function Notifications() {
   return (
     <Layout>
       <div className="notifications-page">
-
         <div className="notifications-page-header">
           <div>
             <h2>Notifications</h2>
@@ -207,7 +213,6 @@ function Notifications() {
         </div>
 
         <div className="notifications-card">
-
           <div className="notifications-card-header">
             <h3>All Notifications</h3>
             <span>{unreadCount} unread</span>
@@ -228,7 +233,6 @@ function Notifications() {
             </div>
           ) : (
             <div className="notifications-items">
-
               {notifications.map((notification) => (
                 <div
                   key={notification._id}
@@ -273,7 +277,6 @@ function Notifications() {
                   </div>
 
                   <div className="notification-actions">
-
                     {!notification.isRead && (
                       <button
                         type="button"
@@ -295,11 +298,9 @@ function Notifications() {
                     >
                       <i className="bi bi-trash"></i>
                     </button>
-
                   </div>
                 </div>
               ))}
-
             </div>
           )}
 
@@ -326,7 +327,6 @@ function Notifications() {
               </button>
             </div>
           )}
-
         </div>
       </div>
     </Layout>

@@ -402,14 +402,7 @@ const StudentFeeDetails = () => {
     };
   });
 
-  const getPaidAmount = (feeType) =>
-    payments
-      .filter((payment) => payment.feeType === feeType)
-      .reduce(
-        (total, payment) =>
-          total + Number(payment.amount || 0),
-        0
-      );
+  
 
   const selectedFeeRow = feeRows.find(
     (fee) => fee.feeType === formData.feeType

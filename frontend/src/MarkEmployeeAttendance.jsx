@@ -1,6 +1,6 @@
 
 import React, { useEffect, useMemo, useState } from "react";
-import axios from "axios";
+
 import api from "./utils/api";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import Layout from "./components/Layout";
