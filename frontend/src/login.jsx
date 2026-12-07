@@ -1,10 +1,13 @@
 
-
 import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import axios from "axios";
 import "./login.css";
-import { showSuccess, showError, showWarning } from "./utils/toast";
+import api from "./utils/api";
+import {
+  showSuccess,
+  showError,
+  showWarning,
+} from "./utils/toast";
 
 function Login() {
   const navigate = useNavigate();
@@ -18,20 +21,22 @@ function Login() {
   const [otpStep, setOtpStep] = useState(false);
   const [loading, setLoading] = useState(false);
   const [resendTimer, setResendTimer] = useState(60);
-const [resending, setResending] = useState(false);
+  const [resending, setResending] = useState(false);
+
+  // OTP resend countdown
+  useEffect(() => {
+    if (!otpStep || resendTimer <= 0) return;
+
+    const timer = setTimeout(() => {
+      setResendTimer((previous) => previous - 1);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [otpStep, resendTimer]);
 
   // =====================================
   // STEP 1: EMAIL AND PASSWORD LOGIN
   // =====================================
-useEffect(() => {
-  if (!otpStep || resendTimer <= 0) return;
-
-  const timer = setTimeout(() => {
-    setResendTimer((previous) => previous - 1);
-  }, 1000);
-
-  return () => clearTimeout(timer);
-}, [otpStep, resendTimer]);
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -52,24 +57,24 @@ useEffect(() => {
     try {
       setLoading(true);
 
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        {
-          email: normalizedEmail,
-          password,
-        }
-      );
+      const res = await api.post("/auth/login", {
+        email: normalizedEmail,
+        password,
+      });
 
       if (res.data.success && res.data.otpRequired) {
         setUserId(res.data.userId);
         setEmail(normalizedEmail);
         setOtpStep(true);
 
-        showSuccess("A 6-digit verification code has been sent to your email.");
+        showSuccess(
+          "A 6-digit verification code has been sent to your email."
+        );
       } else {
-        showError("Unexpected login response. Please try again.");
+        showError(
+          "Unexpected login response. Please try again."
+        );
       }
-
     } catch (error) {
       console.error("Login error:", error);
 
@@ -77,7 +82,6 @@ useEffect(() => {
         error.response?.data?.message ||
         "Login failed. Please try again."
       );
-
     } finally {
       setLoading(false);
     }
@@ -86,7 +90,6 @@ useEffect(() => {
   // =====================================
   // STEP 2: VERIFY EMAIL OTP
   // =====================================
-
   const handleVerifyOTP = async (e) => {
     e.preventDefault();
 
@@ -98,13 +101,10 @@ useEffect(() => {
     try {
       setLoading(true);
 
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/verify-otp",
-        {
-          userId,
-          otp,
-        }
-      );
+      const res = await api.post("/auth/verify-otp", {
+        userId,
+        otp,
+      });
 
       if (res.data.success && res.data.token) {
         localStorage.setItem("token", res.data.token);
@@ -117,8 +117,11 @@ useEffect(() => {
         showSuccess("Login Successful");
 
         navigate("/dashboard", { replace: true });
+      } else {
+        showError(
+          "OTP verification failed. Please try again."
+        );
       }
-
     } catch (error) {
       console.error("OTP verification error:", error);
 
@@ -126,40 +129,45 @@ useEffect(() => {
         error.response?.data?.message ||
         "OTP verification failed. Please try again."
       );
-
     } finally {
       setLoading(false);
     }
   };
 
   // =====================================
+  // RESEND OTP
+  // =====================================
+  const handleResendOTP = async () => {
+    if (!userId || resendTimer > 0 || resending) return;
+
+    try {
+      setResending(true);
+
+      const res = await api.post("/auth/resend-otp", {
+        userId,
+      });
+
+      if (res.data.success) {
+        setOtp("");
+        setResendTimer(60);
+
+        showSuccess(
+          "A new OTP has been sent to your email."
+        );
+      }
+    } catch (error) {
+      showError(
+        error.response?.data?.message ||
+        "Unable to resend OTP. Please try again."
+      );
+    } finally {
+      setResending(false);
+    }
+  };
+
+  // =====================================
   // BACK TO LOGIN
   // =====================================
-const handleResendOTP = async () => {
-  if (!userId || resendTimer > 0 || resending) return;
-
-  try {
-    setResending(true);
-
-    const res = await axios.post(
-      "http://localhost:5000/api/auth/resend-otp",
-      { userId }
-    );
-
-    if (res.data.success) {
-      setOtp("");
-      setResendTimer(60);
-      showSuccess("A new OTP has been sent to your email.");
-    }
-  } catch (error) {
-    showError(
-      error.response?.data?.message ||
-      "Unable to resend OTP. Please try again."
-    );
-  } finally {
-    setResending(false);
-  }
-};
   const handleBackToLogin = () => {
     setOtpStep(false);
     setOtp("");
@@ -170,13 +178,11 @@ const handleResendOTP = async () => {
 
   return (
     <div className="login-page">
-
       <div className="background-illustration">
         <img src="/login-illustration.png" alt="" />
       </div>
 
       <div className="login-card">
-
         <div className="illustration-section">
           <img
             src="/login-illustration.png"
@@ -185,13 +191,11 @@ const handleResendOTP = async () => {
         </div>
 
         <div className="form-section">
-
           {!otpStep ? (
             <>
               <h1>Login</h1>
 
               <form onSubmit={handleSubmit}>
-
                 <div className="input-group">
                   <label htmlFor="email">Email Address</label>
 
@@ -207,7 +211,10 @@ const handleResendOTP = async () => {
                 </div>
 
                 <div className="mb-4">
-                  <label htmlFor="password" className="form-label">
+                  <label
+                    htmlFor="password"
+                    className="form-label"
+                  >
                     Password
                   </label>
 
@@ -218,7 +225,9 @@ const handleResendOTP = async () => {
                       className="form-control"
                       placeholder="Enter password"
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      onChange={(e) =>
+                        setPassword(e.target.value)
+                      }
                       autoComplete="current-password"
                       required
                     />
@@ -226,9 +235,13 @@ const handleResendOTP = async () => {
                     <button
                       type="button"
                       className="eye-button"
-                      onClick={() => setShowPassword(!showPassword)}
+                      onClick={() =>
+                        setShowPassword(!showPassword)
+                      }
                       aria-label={
-                        showPassword ? "Hide password" : "Show password"
+                        showPassword
+                          ? "Hide password"
+                          : "Show password"
                       }
                     >
                       {showPassword ? "🙈" : "👁"}
@@ -249,7 +262,6 @@ const handleResendOTP = async () => {
                 >
                   {loading ? "Sending OTP..." : "Login"}
                 </button>
-
               </form>
 
               <div className="divider">
@@ -275,7 +287,6 @@ const handleResendOTP = async () => {
               </p>
 
               <form onSubmit={handleVerifyOTP}>
-
                 <div className="input-group">
                   <label htmlFor="otp">
                     Enter 6-Digit OTP
@@ -289,7 +300,11 @@ const handleResendOTP = async () => {
                     placeholder="Enter OTP"
                     value={otp}
                     onChange={(e) =>
-                      setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
+                      setOtp(
+                        e.target.value
+                          .replace(/\D/g, "")
+                          .slice(0, 6)
+                      )
                     }
                     autoComplete="one-time-code"
                     required
@@ -303,25 +318,24 @@ const handleResendOTP = async () => {
                 >
                   {loading ? "Verifying..." : "Verify OTP"}
                 </button>
-
               </form>
 
               <div className="resend-otp-section">
-  {resendTimer > 0 ? (
-    <p>
-      Resend OTP in <strong>{resendTimer}s</strong>
-    </p>
-  ) : (
-    <button
-      type="button"
-      onClick={handleResendOTP}
-      disabled={resending}
-      className="resend-otp-button"
-    >
-      {resending ? "Sending..." : "Resend OTP"}
-    </button>
-  )}
-</div>
+                {resendTimer > 0 ? (
+                  <p>
+                    Resend OTP in <strong>{resendTimer}s</strong>
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleResendOTP}
+                    disabled={resending}
+                    className="resend-otp-button"
+                  >
+                    {resending ? "Sending..." : "Resend OTP"}
+                  </button>
+                )}
+              </div>
 
               <p className="signup-text">
                 Didn't receive the code?
@@ -339,7 +353,6 @@ const handleResendOTP = async () => {
               </button>
             </>
           )}
-
         </div>
       </div>
     </div>
