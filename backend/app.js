@@ -109,7 +109,7 @@ const expenseRoutes = require("./routes/expenseRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 
 const app = express();
-
+app.set("trust proxy", 1);
 // =====================================
 // CORS CONFIGURATION
 // =====================================

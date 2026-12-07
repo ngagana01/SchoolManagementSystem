@@ -35,9 +35,14 @@ const sendEmail = async (to, subject, message) => {
 
     console.log("Email sent successfully to:", to);
     return true;
-
   } catch (error) {
-    console.error("Email sending error:", error.message);
+    console.error("Email sending failed:", {
+      message: error.message,
+      code: error.code,
+      responseCode: error.responseCode,
+      command: error.command,
+    });
+
     throw new Error("Unable to send verification email.");
   }
 };
