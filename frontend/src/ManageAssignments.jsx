@@ -327,8 +327,8 @@ function ManageAssignments() {
   const handleCreate = async (e) => {
     e.preventDefault();
 
-    showError("");
-    showSuccess("");
+    // showError("");
+    // showSuccess("");
 
     if (
       !form.title.trim() ||
@@ -496,7 +496,7 @@ formData.append(
     if (!confirmed) return;
 
     try {
-      showWarning("Publishing assignment...");
+      // showWarning("Publishing assignment...");
       const response = await api.put(
         `/assignments/publish/${id}`
       );
