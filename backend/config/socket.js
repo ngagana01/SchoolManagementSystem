@@ -5,10 +5,34 @@ const User = require("../models/User");
 
 let io;
 
+const getAllowedOrigins = () => {
+  return [
+    "http://localhost:3000",
+    ...(process.env.CLIENT_URL || "")
+      .split(",")
+      .map((url) => url.trim().replace(/\/$/, ""))
+      .filter(Boolean),
+  ];
+};
+
 const initializeSocket = (httpServer) => {
+  const allowedOrigins = getAllowedOrigins();
+
   io = new Server(httpServer, {
     cors: {
-      origin: process.env.CLIENT_URL || "http://localhost:3000",
+      origin: (origin, callback) => {
+        if (!origin) {
+          return callback(null, true);
+        }
+
+        const normalizedOrigin = origin.replace(/\/$/, "");
+
+        if (allowedOrigins.includes(normalizedOrigin)) {
+          return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by Socket.IO CORS"));
+      },
       methods: ["GET", "POST"],
       credentials: true,
     },
@@ -89,6 +113,7 @@ const emitNotification = (notification) => {
   }
 };
 
+// Send notification updates to a user
 const emitNotificationUpdate = (userId, data) => {
   try {
     if (!io || !userId) {

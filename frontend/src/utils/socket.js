@@ -1,7 +1,8 @@
 
 import { io } from "socket.io-client";
 
-const SOCKET_URL = "http://localhost:5000";
+const SOCKET_URL =
+  process.env.REACT_APP_API_URL || "http://localhost:5000";
 
 let socket = null;
 
@@ -22,7 +23,7 @@ export const connectSocket = () => {
     socket.disconnect();
   }
 
-  socket = io(SOCKET_URL, {
+  socket = io(SOCKET_URL.replace(/\/$/, ""), {
     auth: {
       token,
     },
