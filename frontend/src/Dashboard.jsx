@@ -2,14 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "./utils/api";
 import Layout from "./components/Layout";
 import PageTitle from "./components/PageTitle";
 import "./Dashboard.css";
 import { showSuccess, showError } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api/dashboard/stats";
-const ANNOUNCEMENT_URL = "http://localhost:5000/api/announcements";
+
 
 function Dashboard() {
   const [currentUser] = useState(() => {
@@ -68,13 +67,7 @@ function Dashboard() {
         setLoading(true);
         
 
-        const token = localStorage.getItem("token");
-
-        const response = await axios.get(API_URL, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const response = await api.get("/dashboard/stats");
 
         if (response.data?.success) {
           const data = response.data.data || {};
@@ -113,13 +106,7 @@ function Dashboard() {
     try {
       
 
-      const token = localStorage.getItem("token");
-
-      const response = await axios.get(ANNOUNCEMENT_URL, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await api.get("/announcements");
 
       if (response.data?.success) {
         setAnnouncements(response.data.data || []);
@@ -150,20 +137,12 @@ function Dashboard() {
       
       
 
-      const token = localStorage.getItem("token");
+      //const token = localStorage.getItem("token");
 
-      const response = await axios.post(
-        ANNOUNCEMENT_URL,
-        {
-          title: announcementTitle.trim(),
-          message: announcementMessage.trim(),
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await api.post("/announcements", {
+  title: announcementTitle.trim(),
+  message: announcementMessage.trim(),
+});
 
       setAnnouncementTitle("");
       setAnnouncementMessage("");
