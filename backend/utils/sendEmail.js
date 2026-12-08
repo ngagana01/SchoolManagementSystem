@@ -95,9 +95,14 @@ const sendEmail = async (to, subject, message) => {
       });
 
       if (error) {
-        console.error("Resend email error:", error);
-        throw new Error(error.message);
-      }
+  console.error("RESEND ERROR DETAILS:", {
+    name: error.name,
+    message: error.message,
+    statusCode: error.statusCode,
+  });
+
+  throw new Error(error.message);
+}
 
       console.log("Resend email sent successfully:", data?.id);
       return true;
