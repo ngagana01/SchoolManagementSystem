@@ -1,5 +1,8 @@
 
 require("dotenv").config();
+console.log("EMAIL_USER loaded:", !!process.env.EMAIL_USER);
+console.log("EMAIL_APP_PASSWORD loaded:", !!process.env.EMAIL_APP_PASSWORD);
+console.log("MONGO_URI loaded:", !!process.env.MONGO_URI);
 
 const http = require("http");
 const app = require("./app");
