@@ -68,6 +68,40 @@ const { Resend } = require("resend");
 
 const sendEmail = async (to, subject, message) => {
   try {
+
+    // GOOGLE APPS SCRIPT EMAIL PROVIDER
+    if (process.env.EMAIL_PROVIDER === "apps_script") {
+      const scriptUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
+      const secret = process.env.OTP_API_SECRET;
+
+      if (!scriptUrl || !secret) {
+        throw new Error("Google Apps Script configuration is missing.");
+      }
+
+      const result = await fetch(scriptUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          secret,
+          to,
+          subject,
+          message,
+        }),
+      });
+
+      const data = await result.json();
+
+      if (!result.ok || !data.success) {
+        console.error("Google Apps Script error:", data);
+        throw new Error(data.message || "Google email sending failed.");
+      }
+
+      console.log("Google Apps Script email sent successfully to:", to);
+      return true;
+    }
+
     // ==================================
     // RENDER: RESEND EMAIL API
     // ==================================
