@@ -9,7 +9,7 @@ import "./CreateTimeTable.css";
 import PageTitle from "./components/PageTitle";
 import { showSuccess, showError, showWarning } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api";
+
 
 const DAYS = [
   "Monday",
@@ -83,8 +83,8 @@ function CreateTimeTable() {
         
 
         const [classResponse, slotResponse] = await Promise.all([
-          api.get(`${API_URL}/classes`),
-          api.get(`${API_URL}/time-slots`),
+          api.get("/classes"),
+api.get("/time-slots"),
         ]);
 
         const classData = Array.isArray(classResponse.data)
@@ -157,8 +157,8 @@ function CreateTimeTable() {
         };
 
         const [subjectResponse, timetableResponse] = await Promise.all([
-          api.get(`${API_URL}/time-tables/subjects`, { params }),
-          api.get(`${API_URL}/time-tables`, { params }),
+         api.get("/time-tables/subjects", { params }),
+api.get("/time-tables", { params }),
         ]);
 
         if (cancelled) return;
@@ -300,7 +300,7 @@ function CreateTimeTable() {
       showError("");
       showSuccess("");
 
-      const response = await api.post(`${API_URL}/time-tables`, {
+      const response = await api.post("/time-tables", {
         className: selectedClass,
         section: selectedSection,
         entries: timetableEntries,

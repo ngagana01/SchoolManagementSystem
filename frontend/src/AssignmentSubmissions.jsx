@@ -8,7 +8,8 @@ import api from "./utils/api";
 import "./Assignments.css";
 import { showSuccess, showError, showWarning } from "./utils/toast";
 
-const FILE_BASE_URL = "http://localhost:5000";
+const FILE_BASE_URL =
+  process.env.REACT_APP_API_URL || "http://localhost:5000";
 
 function AssignmentSubmissions() {
   const { id } = useParams();

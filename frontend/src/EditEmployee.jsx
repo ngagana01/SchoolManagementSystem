@@ -1,13 +1,13 @@
 
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "./utils/api";
 import Layout from "./components/Layout";
 import "./EditEmployee.css";
 import PageTitle from "./components/PageTitle";
 import { showSuccess, showError, showWarning } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api/employees";
+
 
 const initialFormData = {
   employeeId: "",
@@ -43,18 +43,15 @@ function EditEmployee() {
       try {
         setLoading(true);
 
+        
         const token = localStorage.getItem("token");
 
-        if (!token) {
-          navigate("/login");
-          return;
-        }
+if (!token) {
+  navigate("/login");
+  return;
+}
 
-        const response = await axios.get(`${API_URL}/${id}`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+const response = await api.get(`/employees/${id}`);
 
         console.log("Employee returned by backend:", response.data);
 
@@ -105,8 +102,8 @@ function EditEmployee() {
         if (image) {
           setPreview(
             image.startsWith("http")
-              ? image
-              : `http://localhost:5000${image}`
+  ? image
+  : `${process.env.REACT_APP_API_URL || "http://localhost:5000"}${image}`
           );
         }
       } catch (err) {
@@ -192,15 +189,7 @@ function EditEmployee() {
         data.append("employeePhoto", photo);
       }
 
-      const response = await axios.put(
-        `${API_URL}/${id}`,
-        data,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await api.put(`/employees/${id}`, data);
 
       showSuccess(
         response.data.message || "Employee updated successfully!"

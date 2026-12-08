@@ -7,7 +7,8 @@ import "./EmployeeDetails.css";
 import PageTitle from "./components/PageTitle";
 import { showError } from "./utils/toast";
 
-const SERVER_URL = "http://localhost:5000";
+const SERVER_URL =
+  process.env.REACT_APP_API_URL || "http://localhost:5000";
 
 function EmployeeDetails() {
   const { id } = useParams();

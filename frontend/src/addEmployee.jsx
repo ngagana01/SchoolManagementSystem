@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Layout from "./components/Layout";
 import "./addEmployee.css";
-import axios from "axios";
+import api from "./utils/api";
 import { useNavigate } from "react-router-dom";
 import PageTitle from "./components/PageTitle";
 import { showSuccess, showError } from "./utils/toast";
@@ -81,11 +81,8 @@ const handleSubmit = async (e) => {
   e.preventDefault();
 
   try {
-    // Get JWT token from localStorage
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      showSuccess("Your login session has expired. Please log in again.");
+    if (!localStorage.getItem("token")) {
+      showError("Your login session has expired. Please log in again.");
       return;
     }
 
@@ -97,23 +94,16 @@ const handleSubmit = async (e) => {
       }
     });
 
-    const response = await axios.post(
-      "http://localhost:5000/api/employees",
-      data,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    const response = await api.post("/employees", data);
 
     if (response.data.success) {
       showSuccess("Employee added successfully!");
 
       handleReset();
       setPhotoPreview("");
+
+      navigate("/viewAllEmployee");
     }
-    navigate("/viewAllEmployee");
   } catch (error) {
     console.error(
       "Error adding employee:",
@@ -121,13 +111,10 @@ const handleSubmit = async (e) => {
     );
 
     showError(
-      error.response?.data?.message ||
-      "Failed to add employee"
+      error.response?.data?.message || "Failed to add employee"
     );
   }
 };
-
-
 
   return (
     <Layout>

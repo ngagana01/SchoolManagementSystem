@@ -1,13 +1,13 @@
 
 import React, { useState } from "react";
-import axios from "axios";
+import api from "./utils/api";
 import { useNavigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import "./AddIssuedBook.css";
 import PageTitle from "./components/PageTitle";
 import { showSuccess, showError } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api/books/issued-books";
+
 
 function AddIssuedBook() {
   const navigate = useNavigate();
@@ -53,7 +53,7 @@ function AddIssuedBook() {
     try {
       setLoading(true);
 
-      const response = await axios.post(API_URL, {
+      const response = await api.post("/books/issued-books", {
         userId: formData.userId.trim(),
         userType: formData.userType,
         bookId: formData.bookId.trim(),

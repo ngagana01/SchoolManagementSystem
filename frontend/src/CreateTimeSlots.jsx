@@ -1,13 +1,13 @@
 
 import React, { useEffect, useMemo, useState } from "react";
-import axios from "axios";
+
 import api from "./utils/api";
 import Layout from "./components/Layout";
 import "./CreateTimeSlots.css";
 import PageTitle from "./components/PageTitle";
 import { showSuccess, showError, showWarning } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api/time-slots";
+const API_URL = "/time-slots";
 
 const emptySlot = (period = 1) => ({
   period,
@@ -216,7 +216,7 @@ function CreateTimeSlots() {
 
         showSuccess("Time slot updated successfully.");
       } else {
-        const response = await axios.post(API_URL, {
+        const response = await api.post(API_URL, {
           slots: formSlots.map((slot) => ({
             period: Number(slot.period),
             startTime: slot.startTime,

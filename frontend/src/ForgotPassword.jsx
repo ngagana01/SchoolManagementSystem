@@ -1,11 +1,11 @@
 
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import axios from "axios";
+import api from "./utils/api";
 import "./ForgotPassword.css";
 import { showSuccess, showError, showWarning } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api/auth";
+
 
 function ForgotPassword() {
   const navigate = useNavigate();
@@ -50,10 +50,9 @@ function ForgotPassword() {
     try {
       setLoading(true);
 
-      const response = await axios.post(
-        `${API_URL}/forgot-password`,
-        { email: email.trim().toLowerCase() }
-      );
+      const response = await api.post("/auth/forgot-password", {
+        email: email.trim().toLowerCase()
+      });
 
       showSuccess(response.data.message || "OTP sent successfully.");
       setStep(2);
@@ -80,13 +79,13 @@ function ForgotPassword() {
     try {
       setLoading(true);
 
-      const response = await axios.post(
-        `${API_URL}/verify-forgot-password-otp`,
-        {
-          email: email.trim().toLowerCase(),
-          otp,
-        }
-      );
+      const response = await api.post(
+  "/auth/verify-forgot-password-otp",
+  {
+    email: email.trim().toLowerCase(),
+    otp,
+  }
+);
 
       if (response.data.success && response.data.resetToken) {
         setResetToken(response.data.resetToken);
@@ -116,15 +115,15 @@ function ForgotPassword() {
     try {
       setLoading(true);
 
-      const response = await axios.post(
-        `${API_URL}/reset-password`,
-        {
-          email: email.trim().toLowerCase(),
-          resetToken,
-          newPassword,
-          confirmPassword,
-        }
-      );
+      const response = await api.post(
+  "/auth/reset-password",
+  {
+    email: email.trim().toLowerCase(),
+    resetToken,
+    newPassword,
+    confirmPassword,
+  }
+);
 
       if (response.data.success) {
         showSuccess("Password reset successfully. Please log in.");

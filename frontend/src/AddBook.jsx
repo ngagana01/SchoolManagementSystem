@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "./components/Layout";
-import axios from "axios";
+import api from "./utils/api";
 import "./AddBook.css";
 import PageTitle from "./components/PageTitle";
 import { showError } from "./utils/toast";
@@ -80,12 +80,10 @@ const handleSubmit = async (event) => {
   try {
     setSaving(true);
 
-    const response = await axios.post(
-      "http://localhost:5000/api/books",
-      {
-        bookId: formData.bookId.trim(),
-        title: formData.title.trim(),
-        category: formData.category.trim(),
+    const response = await api.post("/books", {
+      bookId: formData.bookId.trim(),
+      title: formData.title.trim(),
+      category: formData.category.trim(),
         author: formData.author.trim(),
         totalCopies: Number(formData.totalCopies),
       }
