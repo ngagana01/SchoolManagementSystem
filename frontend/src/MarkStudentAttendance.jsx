@@ -11,10 +11,9 @@ import {
   showWarning,
 } from "./utils/toast";
 
-const STUDENT_API = "http://localhost:5000/api/students";
+const STUDENT_API = "/students";
 
-const ATTENDANCE_API =
-  "http://localhost:5000/api/student-attendance";
+const ATTENDANCE_API = "/student-attendance";
 
 function MarkStudentAttendance() {
   const [searchParams] = useSearchParams();

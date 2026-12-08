@@ -11,8 +11,8 @@ import {
   showWarning,
 } from "./utils/toast";
 
-const FEES_API = "http://localhost:5000/api/fees-structures";
-const CLASSES_API = "http://localhost:5000/api/classes";
+const FEES_API = "/fees-structures";
+const CLASSES_API = "/classes";
 
 // Convert "class 5" to "5", while keeping "9" as "9".
 const normalizeClassName = (value) => {
@@ -198,7 +198,7 @@ const handleSubmit = async (e) => {
     setSaving(true);
 
     const response = await api.post(
-      "http://localhost:5000/api/fees-structures",
+      FEES_API,
       feeData
     );
 

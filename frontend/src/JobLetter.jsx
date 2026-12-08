@@ -5,8 +5,10 @@ import "./JobLetter.css";
 import api from "./utils/api";
 import PageTitle from "./components/PageTitle";
 import { showError } from "./utils/toast";
-const API_URL = "http://localhost:5000/api/employees";
-const SERVER_URL = "http://localhost:5000";
+//const API_URL = "http://localhost:5000/api/employees";
+const SERVER_URL = (
+  process.env.REACT_APP_API_URL || "http://localhost:5000"
+).replace(/\/$/, "");
 
 function JobLetter() {
   const [employees, setEmployees] = useState([]);
@@ -65,7 +67,7 @@ showError(errorMessage);
         setError("");
 
         const response = await api.get(
-          `${API_URL}/${selectedId}`
+          `/employees/${selectedId}`
         );
 
         if (cancelled) return;

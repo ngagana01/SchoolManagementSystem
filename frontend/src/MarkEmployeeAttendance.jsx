@@ -12,10 +12,6 @@ import {
   showWarning,
 } from "./utils/toast";
 
-const EMPLOYEE_API = "http://localhost:5000/api/employees";
-
-const ATTENDANCE_API =
-  "http://localhost:5000/api/employee-attendance";
 
 function MarkEmployeeAttendance() {
   const [searchParams] = useSearchParams();
@@ -40,7 +36,7 @@ function MarkEmployeeAttendance() {
   useEffect(() => {
     const fetchEmployees = async () => {
       try {
-        const response = await api.get(EMPLOYEE_API);
+        const response = await api.get("/employees");
 
         if (response.data?.success) {
           setEmployees(response.data.data || []);
@@ -79,7 +75,7 @@ function MarkEmployeeAttendance() {
 
       try {
         const response = await api.get(
-          `${ATTENDANCE_API}/by-date`,
+          `/employee-attendance/by-date`,
           {
             params: { date: selectedDate },
           }
@@ -203,20 +199,20 @@ function MarkEmployeeAttendance() {
       setSavingEmployee(employeeId);
       
 
-      const response = await api.post(ATTENDANCE_API, {
-        employeeId,
-        date: selectedDate,
-        status,
-        remarks: "",
-      });
+      const response = await api.post("/employee-attendance", {
+  employeeId,
+  date: selectedDate,
+  status,
+  remarks: "",
+});
 
       // Refresh attendance records
       const refreshed = await api.get(
-        `${ATTENDANCE_API}/by-date`,
-        {
-          params: { date: selectedDate },
-        }
-      );
+  "/employee-attendance/by-date",
+  {
+    params: { date: selectedDate },
+  }
+);
 
       if (refreshed.data?.success) {
         setAttendance(refreshed.data.data || []);

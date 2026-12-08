@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "./utils/api";
 import Layout from "./components/Layout";
 import "./FeeCollectionReports.css";
 import PageTitle from "./components/PageTitle";
@@ -8,7 +8,7 @@ import {
   showError,
 } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api";
+
 
 const initialFilters = {
   academicYear: "2026-27",
@@ -46,7 +46,7 @@ const fetchReport = async (appliedFilters = filters) => {
       }
     });
 
-    const response = await axios.get(`${API_URL}/fee-reports`, {
+    const response = await api.get("/fee-reports", {
       params,
     });
 

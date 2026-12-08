@@ -7,7 +7,7 @@ import "./StudentAttendance.css";
 import PageTitle from "./components/PageTitle";
 import { showError, showWarning } from "./utils/toast";
 
-const STUDENT_API = "http://localhost:5000/api/students";
+
 
 function StudentAttendance() {
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ function StudentAttendance() {
  useEffect(() => {
   const fetchStudents = async () => {
     try {
-      const response = await api.get(STUDENT_API);
+      const response = await api.get("/students");
 
       if (response.data?.success) {
         setStudents(response.data.data || []);
