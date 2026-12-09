@@ -1,13 +1,13 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "./utils/api";
 import Layout from "./components/Layout";
 import "./ViewIssuedBooks.css";
 import PageTitle from "./components/PageTitle";
 import { showError } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api/books/issued-books";
+
 
 export default function ViewIssuedBooks() {
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ export default function ViewIssuedBooks() {
     try {
       setLoading(true);
 
-      const response = await axios.get(API_URL);
+      const response = await api.get("/books/issued-books");
       setIssuedBooks(response.data.data || []);
     } catch (err) {
       console.error("Fetch issued books error:", err);

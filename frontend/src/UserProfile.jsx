@@ -12,7 +12,8 @@ import {
   showWarning,
 } from "./utils/toast";
 
-const SERVER_URL = "http://localhost:5000";
+const SERVER_URL =
+  process.env.REACT_APP_API_URL || "http://localhost:5000";
 
 const UserProfile = () => {
   const [user, setUser] = useState(null);

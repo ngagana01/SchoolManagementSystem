@@ -1,6 +1,6 @@
 
 import React, { useEffect, useMemo, useState } from "react";
-import axios from "axios";
+import api from "./utils/api";
 import Layout from "./components/Layout";
 import "./ReturnBook.css";
 import PageTitle from "./components/PageTitle";
@@ -10,7 +10,7 @@ import {
   showWarning,
 } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api/books/issued-books";
+
 
 function ReturnBook() {
   const [issuedBooks, setIssuedBooks] = useState([]);
@@ -28,7 +28,7 @@ function ReturnBook() {
   try {
     setLoading(true);
 
-    const response = await axios.get(API_URL);
+    const response = await api.get("/books/issued-books");
 
     setIssuedBooks(response.data.data || []);
   } catch (error) {
@@ -106,14 +106,13 @@ function ReturnBook() {
     try {
       setSubmitting(true);
 
-      const response = await axios.put(
-        `${API_URL}/${selectedBook._id}/return`,
-        {
-          returnDate: formData.returnDate,
-          fine: Number(formData.fine),
-        }
-      );
-
+      const response = await api.put(
+  `/books/issued-books/${selectedBook._id}/return`,
+  {
+    returnDate: formData.returnDate,
+    fine: Number(formData.fine),
+  }
+);
       showSuccess(response.data.message || "Book returned successfully!");
 
       setSelectedBook(null);

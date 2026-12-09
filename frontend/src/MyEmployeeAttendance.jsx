@@ -95,15 +95,7 @@ function MyEmployeeAttendance() {
           </div>
         )}
 
-        {/* {!loading && error && (
-          <div className="my-attendance-error">
-            <i className="bi bi-exclamation-circle"></i>
-            <p>{error}</p>
-            <button onClick={fetchMyAttendance}>
-              Try Again
-            </button>
-          </div>
-        )} */}
+       
 
         {!loading &&  (
           <>

@@ -70,8 +70,8 @@ function MarkEmployeeAttendance() {
 
     const fetchAttendance = async () => {
       setLoadingAttendance(true);
-      showError("");
-      showSuccess("");
+      // showError("");
+      // showSuccess("");
 
       try {
         const response = await api.get(
@@ -327,7 +327,7 @@ function MarkEmployeeAttendance() {
           </div>
 
           {/* Alerts */}
-          
+          {/* {error && <div className="mark-attendance-error">{error}</div>}
 
           {/* Search */}
           <div className="mark-attendance-search">

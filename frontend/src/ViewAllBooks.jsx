@@ -1,7 +1,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "./utils/api";
 import Layout from "./components/Layout";
 import "./ViewAllBooks.css";
 import PageTitle from "./components/PageTitle";
@@ -11,7 +11,7 @@ import {
   showError,
 } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api/books";
+
 
 export default function ViewAllBooks() {
   const navigate = useNavigate();
@@ -33,7 +33,7 @@ export default function ViewAllBooks() {
     try {
       setLoading(true);
 
-      const response = await axios.get(API_URL);
+      const response = await api.get("/books");
 
       setBooks(
         Array.isArray(response.data.data)
@@ -132,8 +132,8 @@ export default function ViewAllBooks() {
     try {
       setDeletingId(book._id);
 
-      const response = await axios.delete(
-        `${API_URL}/${book._id}`
+      const response = await api.delete(
+        `/books/${book._id}`
       );
 
       setBooks((previousBooks) =>

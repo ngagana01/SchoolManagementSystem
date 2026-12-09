@@ -11,7 +11,7 @@ import {
   showWarning,
 } from "./utils/toast";
 
-const API_URL = "http://localhost:5000/api";
+
 
 const getStudentName = (student) =>
   [
@@ -284,15 +284,15 @@ const StudentFeeDetails = () => {
       assignmentsResponse,
       paymentsResponse,
     ] = await Promise.all([
-      api.get(`${API_URL}/students/${id}`),
+      api.get(`/students/${id}`),
 
-      api.get(`${API_URL}/fees-structures`),
+      api.get("/fees-structures"),
 
-      api.get(`${API_URL}/student-fee-assignments/${id}`, {
+      api.get(`/student-fee-assignments/${id}`, {
         params: { academicYear },
       }),
 
-      api.get(`${API_URL}/fee-payments/${id}`),
+      api.get(`/fee-payments/${id}`),
     ]);
 
     const studentData =
@@ -490,7 +490,7 @@ const handlePaymentSubmit = async (e) => {
     setSaving(true);
 
     const response = await api.post(
-      `${API_URL}/fee-payments`,
+      "/fee-payments",
       paymentPayload
     );
 

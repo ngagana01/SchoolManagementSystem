@@ -9,10 +9,7 @@ import {
   showWarning,
 } from "./utils/toast";
 
-const STUDENTS_API = "http://localhost:5000/api/students";
-const CLASSES_API = "http://localhost:5000/api/classes";
-const FEES_API = "http://localhost:5000/api/fees-structures";
-const ASSIGNMENTS_API = "http://localhost:5000/api/student-fee-assignments";
+
 
 const FEE_TYPES = [
   "Tuition Fee",
@@ -77,7 +74,7 @@ const StudentFeeAssignment = () => {
     try {
       setLoading(true);
 
-      const response = await api.get(CLASSES_API);
+      const response = await api.get("/classes");
 
       const result = Array.isArray(response.data)
         ? response.data
@@ -160,9 +157,9 @@ const StudentFeeAssignment = () => {
       setLoading(true);
 
       const [studentsResponse, feesResponse] = await Promise.all([
-        api.get(STUDENTS_API),
-        api.get(FEES_API),
-      ]);
+  api.get("/students"),
+  api.get("/fees-structures"),
+]);
 
       const studentResult = Array.isArray(studentsResponse.data)
         ? studentsResponse.data
@@ -254,7 +251,7 @@ const StudentFeeAssignment = () => {
     }
 
     try {
-      const response = await api.get(FEES_API);
+      const response = await api.get("/fees-structures");
 
       const result = Array.isArray(response.data)
         ? response.data
@@ -340,7 +337,7 @@ const StudentFeeAssignment = () => {
     setSaving(true);
 
     const response = await api.post(
-      ASSIGNMENTS_API,
+      "/student-fee-assignments",
       payload
     );
 
