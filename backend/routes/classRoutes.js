@@ -1,34 +1,4 @@
-// const express = require("express");
 
-// const router = express.Router();
-
-// const {
-//   addClass,
-//   getClasses,
-//   deleteClass,
-//   updateClass
-// } = require("../controllers/classController");
-
-// router.post(
-//   "/add-class",
-//   addClass
-// );
-
-// router.get(
-//   "/classes",
-//   getClasses
-// );
-
-// router.put(
-//   "/class/:id",
-//   updateClass
-// );
-
-// router.delete(
-//   "/class/:id",
-//   deleteClass
-// );
-// module.exports = router;
 
 const express = require("express");
 const router = express.Router();
@@ -55,7 +25,7 @@ router.post(
 router.get(
   "/classes",
   authMiddleware,
-  roleMiddleware("admin", "principal", "teacher"),
+  roleMiddleware("admin", "principal", "teacher","accountant"),
   getClasses
 );
 

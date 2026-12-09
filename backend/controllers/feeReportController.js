@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+
 const Student = require("../models/Student");
 const FeesStructure = require("../models/FeesStructure");
 const StudentFeeAssignment = require("../models/StudentFeeAssignment");
@@ -270,7 +270,7 @@ exports.getFeeCollectionReport = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to generate fee collection report.",
-      error: error.message,
+      
     });
   }
 };

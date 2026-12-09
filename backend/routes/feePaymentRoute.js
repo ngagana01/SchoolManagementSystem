@@ -1,23 +1,4 @@
-// const express = require("express");
 
-// const router = express.Router();
-
-// const {
-//   addFeePayment,
-//   getStudentFeePayments,
-//   getStudentFeeSummary,
-// } = require("../controllers/feePaymentController");
-
-// // Record a payment
-// router.post("/", addFeePayment);
-
-// // Get payment history for a student
-// router.get("/:studentId", getStudentFeePayments);
-
-// // Get fee summary and outstanding balances
-// router.get("/:studentId/summary", getStudentFeeSummary);
-
-// module.exports = router;
 
 
 const express = require("express");

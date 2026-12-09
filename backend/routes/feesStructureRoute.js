@@ -1,5 +1,9 @@
+
 const express = require("express");
 const router = express.Router();
+
+const authMiddleware = require("../middleware/authMiddleware");
+const roleMiddleware = require("../middleware/roleMiddleware");
 
 const {
   createFeesStructure,
@@ -7,13 +11,28 @@ const {
   deleteFeesStructure,
 } = require("../controllers/feesStructureController");
 
-// Create fees structure
-router.post("/", createFeesStructure);
+// Create fees structure - Admin only
+router.post(
+  "/",
+  authMiddleware,
+  roleMiddleware("admin"),
+  createFeesStructure
+);
 
-// Get all fees structures
-router.get("/", getAllFeesStructures);
+// View fees structures - Admin, Principal, Accountant
+router.get(
+  "/",
+  authMiddleware,
+  roleMiddleware("admin", "principal", "accountant"),
+  getAllFeesStructures
+);
 
-// Delete a fees structure
-router.delete("/:id", deleteFeesStructure);
+// Delete fees structure - Admin only
+router.delete(
+  "/:id",
+  authMiddleware,
+  roleMiddleware("admin"),
+  deleteFeesStructure
+);
 
 module.exports = router;

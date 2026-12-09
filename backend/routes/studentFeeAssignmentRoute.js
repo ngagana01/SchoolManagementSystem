@@ -1,19 +1,4 @@
-// const express = require("express");
-// const router = express.Router();
 
-// const {
-//   createStudentFeeAssignment,
-//   getStudentFeeAssignments,
-//   getMyStudentFeeAssignments,
-// } = require("../controllers/studentFeeAssignmentController");
-
-// // Create a fee assignment
-// router.post("/", createStudentFeeAssignment);
-
-// // Get fee assignments for one student
-// router.get("/:studentId", getStudentFeeAssignments);
-
-// module.exports = router;
 
 
 const express = require("express");
