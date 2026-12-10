@@ -107,6 +107,7 @@ const examRoutes = require("./routes/examRoutes");
 const smsRoutes = require("./routes/smsRoutes");
 const expenseRoutes = require("./routes/expenseRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
+const searchRoutes = require("./routes/searchRoutes");
 
 const app = express();
 app.set("trust proxy", 1);
@@ -194,5 +195,7 @@ app.use("/api/exams", examRoutes);
 app.use("/api/sms", smsRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/notifications", notificationRoutes);
+
+app.use("/api/search", searchRoutes);
 
 module.exports = app;

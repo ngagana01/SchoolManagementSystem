@@ -123,3 +123,49 @@ scroll-behavior: auto;
     transform: translateX(0);
   }
 }
+/* SIDEBAR LOGO */
+
+/* SIDEBAR BRAND / LOGO */
+
+.sidebar-logo {
+  height: 90px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #e2d5f5;
+}
+
+.sidebar-logo-image {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.sidebar-brand-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #5630ad;
+  min-width: 0;
+}
+
+.sidebar-brand-name strong {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar-brand-name span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}

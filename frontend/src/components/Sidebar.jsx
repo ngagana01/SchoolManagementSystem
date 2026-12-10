@@ -2,7 +2,7 @@
 import React, { useRef, useLayoutEffect } from "react";
 import { Link, useNavigate, NavLink } from "react-router-dom";
 import "./Sidebar.css";
-
+import schoolLogo from "../assets/school-logo.webp";
 function Sidebar({ isOpen, onClose }) {
   const navigate = useNavigate();
   // Preserve sidebar scroll position between page navigation
@@ -112,8 +112,17 @@ if (isTeacher) {
   className={`sidebar${isOpen ? " open" : ""}`}
 >
       <div className="sidebar-logo">
-        LOGO
-      </div>
+  <img
+    src={schoolLogo}
+    alt="School Logo"
+    className="sidebar-logo-image"
+  />
+
+  <div className="sidebar-brand-name">
+    <strong>SCHOOL</strong>
+    <span>MANAGEMENT SYSTEM</span>
+  </div>
+</div>
 
      <div className="sidebar-menu" onClick={handleMenuClick}>
 
@@ -250,8 +259,17 @@ if (isTeacher) {
     >
 
       <div className="sidebar-logo">
-        LOGO
-      </div>
+  <img
+    src={schoolLogo}
+    alt="School Logo"
+    className="sidebar-logo-image"
+  />
+
+  <div className="sidebar-brand-name">
+    <strong>SCHOOL</strong>
+    <span>MANAGEMENT SYSTEM</span>
+  </div>
+</div>
 
     <div className="sidebar-menu" onClick={handleMenuClick}>
 

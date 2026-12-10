@@ -7,6 +7,7 @@ import Layout from "./components/Layout";
 import PageTitle from "./components/PageTitle";
 import "./Dashboard.css";
 import { showSuccess, showError } from "./utils/toast";
+import schoolLogo from "./assets/school-logo.webp";
 
 
 
@@ -383,8 +384,12 @@ function Dashboard() {
               </div>
 
               <div className="welcome-illustration">
-                🎓
-              </div>
+  <img
+    src={schoolLogo}
+    alt="School Management System Logo"
+    className="dashboard-school-logo"
+  />
+</div>
             </div>
 
             {isAdmin && (
