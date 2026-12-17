@@ -4,7 +4,8 @@ const REAL_API_URL =
   process.env.REACT_APP_API_URL || "http://localhost:5000";
 
 const DEMO_API_URL =
-  process.env.REACT_APP_DEMO_API_URL || "http://localhost:5001";
+  process.env.REACT_APP_DEMO_API_URL ||
+  "https://schoolmanagementsystem-1-1gr5.onrender.com";
 
 // Real backend is the default.
 const getApiUrl = () => {
