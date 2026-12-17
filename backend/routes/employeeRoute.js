@@ -7,6 +7,7 @@ const upload = require("../middleware/upload");
 
 const authMiddleware = require("../middleware/authMiddleware");
 const roleMiddleware = require("../middleware/roleMiddleware");
+const demoReadOnlyMiddleware = require("../middleware/demoReadOnlyMiddleware");
 
 const {
   addEmployee,
@@ -23,6 +24,7 @@ const {
 router.post(
   "/",
   authMiddleware,
+  demoReadOnlyMiddleware,
   roleMiddleware("admin"),
   upload.single("employeePhoto"),
   addEmployee
@@ -47,6 +49,7 @@ router.get(
 router.patch(
   "/:id/deactivate",
   authMiddleware,
+  demoReadOnlyMiddleware,
   roleMiddleware("admin"),
   deactivateEmployee
 );
@@ -55,6 +58,7 @@ router.patch(
 router.patch(
   "/:id/reactivate",
   authMiddleware,
+  demoReadOnlyMiddleware,
   roleMiddleware("admin"),
   reactivateEmployee
 );
@@ -71,6 +75,7 @@ router.get(
 router.put(
   "/:id",
   authMiddleware,
+  demoReadOnlyMiddleware,
   roleMiddleware("admin"),
   upload.single("employeePhoto"),
   updateEmployee
@@ -80,6 +85,7 @@ router.put(
 router.delete(
   "/:id",
   authMiddleware,
+  demoReadOnlyMiddleware,
   roleMiddleware("admin"),
   deleteEmployee
 );

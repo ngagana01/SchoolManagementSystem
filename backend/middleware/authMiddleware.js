@@ -45,9 +45,22 @@ if (user.isActive === false) {
 }
 
     // Always use the current role stored in MongoDB.
-    req.user = user;
+   
+   req.user = user;
 
-    next();
+// Block all data-changing requests from demo accounts.
+if (
+  user.isDemo === true &&
+  ["POST", "PUT", "PATCH", "DELETE"].includes(req.method)
+) {
+  return res.status(403).json({
+    success: false,
+    message:
+      "This is a read-only demo account. You cannot modify school records.",
+  });
+}
+
+next();
 
   } catch (error) {
     return res.status(401).json({

@@ -496,3 +496,37 @@
   border-radius: 50%;
   display: block;
 }
+.header-logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid #5d35c4;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #5d35c4;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.header-logout-button:hover {
+  background: #5d35c4;
+  color: #ffffff;
+}
+
+.header-logout-button i {
+  font-size: 16px;
+}
+
+@media (max-width: 576px) {
+  .header-logout-button {
+    padding: 8px;
+  }
+
+  .header-logout-button span {
+    display: none;
+  }
+}

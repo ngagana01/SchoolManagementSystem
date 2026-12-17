@@ -28,7 +28,11 @@ const ClassSchema = new mongoose.Schema({
     girlsPercentage:{
     type: Number,
     default: 0
-  }
+  },
+    isDemo: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 module.exports = mongoose.model("Class", ClassSchema);

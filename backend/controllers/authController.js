@@ -27,113 +27,6 @@ const register = async (req, res) => {
   });
 };
 
-// ==========================================
-// LOGIN
-// ==========================================
-
-// const login = async (req, res) => {
-//   try {
-//     const { email, password } = req.body;
-
-//     if (!email || !password) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Please provide email and password",
-//       });
-//     }
-
-//     if (!isValidEmail(email)) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Please enter a valid email address",
-//       });
-//     }
-
-//     const normalizedEmail = email.trim().toLowerCase();
-
-//     const user = await User.findOne({
-//       email: normalizedEmail,
-//     });
-
-//     if (!user) {
-//       return res.status(401).json({
-//         success: false,
-//         message: "Invalid email or password",
-//       });
-//     }
-
-//     const isMatch = await bcrypt.compare(
-//       password,
-//       user.password
-//     );
-
-//     if (!isMatch) {
-//       return res.status(401).json({
-//         success: false,
-//         message: "Invalid email or password",
-//       });
-//     }
-//     // Prevent deactivated accounts from logging in.
-// if (user.isActive === false) {
-//   return res.status(403).json({
-//     success: false,
-//     message: "Your account is inactive. Please contact the school Admin.",
-//   });
-// }
-    
-
-
-//     // Verify Student account is linked to an admitted student.
-//     if (user.role === "student") {
-//       const student = await Student.findOne({
-//         user: user._id,
-//       });
-
-//       if (!student) {
-//         return res.status(403).json({
-//           success: false,
-//           message:
-//             "You are not registered as a student. Please contact the school Admin.",
-//         });
-//       }
-//     }
-
-//     if (!process.env.JWT_SECRET) {
-//       throw new Error("JWT_SECRET is missing in environment variables");
-//     }
-
-//     const token = jwt.sign(
-//       {
-//         id: user._id.toString(),
-//         role: user.role,
-//       },
-//       process.env.JWT_SECRET,
-//       {
-//         expiresIn: "1d",
-//       }
-//     );
-
-//     return res.status(200).json({
-//       success: true,
-//       message: "Login successful",
-//       token,
-//       user: {
-//         id: user._id,
-//         name: user.name,
-//         email: user.email,
-//         role: user.role,
-//       },
-//     });
-
-//   } catch (error) {
-//     console.error("Login error:", error);
-
-//     return res.status(500).json({
-//       success: false,
-//       message: "Something went wrong during login",
-//     });
-//   }
-// };
 
 const login = async (req, res) => {
   try {
@@ -198,7 +91,38 @@ const login = async (req, res) => {
         });
       }
     }
+    // ==========================================
+// DEMO ACCOUNT LOGIN - OTP NOT REQUIRED
+// ==========================================
+if (user.isDemo === true) {
+  if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is missing");
+  }
 
+  const token = jwt.sign(
+    {
+      id: user._id.toString(),
+      role: user.role,
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: "1d",
+    }
+  );
+
+  return res.status(200).json({
+    success: true,
+    otpRequired: false,
+    message: "Demo login successful.",
+    token,
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  });
+}
     // Check email configuration.
     if (
       !process.env.EMAIL_USER ||
@@ -693,6 +617,7 @@ const resendOTP = async (req, res) => {
     }
 
     const user = await User.findById(userId);
+    // Demo accounts cannot change their shared password.
 
     if (!user || user.isActive === false) {
       return res.status(404).json({
@@ -769,6 +694,14 @@ const forgotPassword = async (req, res) => {
       email: normalizedEmail,
       isActive: { $ne: false },
     });
+    // Demo accounts cannot reset their shared password.
+if (user && user.isDemo === true) {
+  return res.status(200).json({
+    success: true,
+    message:
+      "Demo account passwords cannot be changed. Please use the demo login credentials.",
+  });
+}
 
     // Do not reveal whether an email is registered
     if (!user) {
@@ -860,6 +793,13 @@ const verifyForgotPasswordOTP = async (req, res) => {
       email: normalizedEmail,
       isActive: { $ne: false },
     });
+    // Demo accounts cannot use password-reset verification.
+if (user && user.isDemo === true) {
+  return res.status(400).json({
+    success: false,
+    message: "Password reset is not available for demo accounts.",
+  });
+}
 
     if (!user) {
       return res.status(400).json({

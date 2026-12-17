@@ -38,6 +38,10 @@ const UserSchema = new mongoose.Schema(
   type: Boolean,
   default: true,
 },
+isDemo: {
+  type: Boolean,
+  default: false,
+},
 profilePicture: {
   type: String,
   default: "",

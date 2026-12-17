@@ -1,30 +1,3 @@
-// import React from "react";
-// import Sidebar from "./Sidebar";
-// import Header from "./Header";
-// import "./Layout.css";
-
-// function Layout({ children }) {
-//   return (
-//     <div className="layout-container">
-
-//       <Sidebar />
-
-//       <div className="layout-main">
-
-//         <Header />
-
-//         <div className="layout-content">
-//           {children}
-//         </div>
-
-//       </div>
-
-//     </div>
-//   );
-// }
-
-// export default Layout;
-
 import React, { useState } from "react";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
@@ -32,6 +5,9 @@ import "./Layout.css";
 
 function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const isDemoMode =
+    localStorage.getItem("authMode") === "demo";
 
   const toggleSidebar = () => {
     setSidebarOpen(!sidebarOpen);
@@ -60,6 +36,19 @@ function Layout({ children }) {
       <div className="layout-main">
 
         <Header onMenuClick={toggleSidebar} />
+
+        {isDemoMode && (
+          <div className="demo-mode-banner">
+            <span className="demo-banner-icon">ℹ</span>
+            <div>
+              <strong>Recruiter Demo Mode</strong>
+              <p>
+                You are exploring a read-only demo.
+                Changes to school records are disabled.
+              </p>
+            </div>
+          </div>
+        )}
 
         <main className="layout-content">
           {children}

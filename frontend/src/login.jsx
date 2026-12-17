@@ -1,8 +1,7 @@
-
 import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import "./login.css";
-import api from "./utils/api";
+import api, { setApiEnvironment } from "./utils/api";
 import {
   showSuccess,
   showError,
@@ -11,6 +10,10 @@ import {
 
 function Login() {
   const navigate = useNavigate();
+
+  const [loginMode, setLoginMode] = useState(
+    () => localStorage.getItem("authMode") || "real"
+  );
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -22,6 +25,10 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const [resendTimer, setResendTimer] = useState(60);
   const [resending, setResending] = useState(false);
+
+  useEffect(() => {
+    setApiEnvironment(loginMode);
+  }, [loginMode]);
 
   // OTP resend countdown
   useEffect(() => {
@@ -35,13 +42,48 @@ function Login() {
   }, [otpStep, resendTimer]);
 
   // =====================================
+  // CHANGE LOGIN MODE
+  // =====================================
+  const handleModeChange = (mode) => {
+    if (loading || otpStep || mode === loginMode) return;
+
+    // Clear previous account session when switching environments.
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    setApiEnvironment(mode);
+    setLoginMode(mode);
+
+    setEmail("");
+    setPassword("");
+    setOtp("");
+    setUserId("");
+
+    showSuccess(
+      mode === "demo"
+        ? "Recruiter demo login selected."
+        : "School login selected."
+    );
+  };
+
+  // =====================================
+  // SAVE LOGIN SESSION
+  // =====================================
+  const saveLoginSession = (data) => {
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(data.user));
+
+    showSuccess("Login Successful");
+    navigate("/dashboard", { replace: true });
+  };
+
+  // =====================================
   // STEP 1: EMAIL AND PASSWORD LOGIN
   // =====================================
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     const normalizedEmail = email.trim().toLowerCase();
-
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     if (!emailRegex.test(normalizedEmail)) {
@@ -57,11 +99,25 @@ function Login() {
     try {
       setLoading(true);
 
+      // Make sure the request uses the selected backend.
+      setApiEnvironment(loginMode);
+
       const res = await api.post("/auth/login", {
         email: normalizedEmail,
         password,
       });
 
+      // Demo login returns a token immediately without OTP.
+      if (
+        res.data.success &&
+        res.data.token &&
+        res.data.user
+      ) {
+        saveLoginSession(res.data);
+        return;
+      }
+
+      // Normal school login requires OTP.
       if (res.data.success && res.data.otpRequired) {
         setUserId(res.data.userId);
         setEmail(normalizedEmail);
@@ -107,16 +163,7 @@ function Login() {
       });
 
       if (res.data.success && res.data.token) {
-        localStorage.setItem("token", res.data.token);
-
-        localStorage.setItem(
-          "user",
-          JSON.stringify(res.data.user)
-        );
-
-        showSuccess("Login Successful");
-
-        navigate("/dashboard", { replace: true });
+        saveLoginSession(res.data);
       } else {
         showError(
           "OTP verification failed. Please try again."
@@ -195,9 +242,43 @@ function Login() {
             <>
               <h1>Login</h1>
 
+              {/* LOGIN MODE SELECTOR */}
+              <div className="login-mode-selector">
+                <button
+                  type="button"
+                  className={`login-mode-button ${
+                    loginMode === "real" ? "active" : ""
+                  }`}
+                  onClick={() => handleModeChange("real")}
+                  disabled={loading}
+                >
+                  School Login
+                </button>
+
+                <button
+                  type="button"
+                  className={`login-mode-button ${
+                    loginMode === "demo" ? "active" : ""
+                  }`}
+                  onClick={() => handleModeChange("demo")}
+                  disabled={loading}
+                >
+                  Recruiter Demo
+                </button>
+              </div>
+
+              {loginMode === "demo" && (
+                <p className="demo-login-info">
+                  Explore the school management system
+                  using read-only demo accounts.
+                </p>
+              )}
+
               <form onSubmit={handleSubmit}>
                 <div className="input-group">
-                  <label htmlFor="email">Email Address</label>
+                  <label htmlFor="email">
+                    Email Address
+                  </label>
 
                   <input
                     id="email"
@@ -249,32 +330,48 @@ function Login() {
                   </div>
                 </div>
 
-                <div className="form-options">
-                  <Link to="/forgot-password">
-                    Forgot Password?
-                  </Link>
-                </div>
+                {loginMode === "real" && (
+                  <div className="form-options">
+                    <Link to="/forgot-password">
+                      Forgot Password?
+                    </Link>
+                  </div>
+                )}
 
                 <button
                   type="submit"
                   className="login-button"
                   disabled={loading}
                 >
-                  {loading ? "Sending OTP..." : "Login"}
+                  {loading
+                    ? "Logging in..."
+                    : loginMode === "demo"
+                    ? "Login to Demo"
+                    : "Login"}
                 </button>
               </form>
 
-              <div className="divider">
-                <span></span>
-                <p>OR</p>
-                <span></span>
-              </div>
+              {loginMode === "real" ? (
+                <>
+                  <div className="divider">
+                    <span></span>
+                    <p>OR</p>
+                    <span></span>
+                  </div>
 
-              <p className="signup-text">
-                Don't have a login account?
-                <br />
-                Please contact your school Admin.
-              </p>
+                  <p className="signup-text">
+                    Don't have a login account?
+                    <br />
+                    Please contact your school Admin.
+                  </p>
+                </>
+              ) : (
+                <p className="signup-text">
+                  Demo accounts are read-only.
+                  <br />
+                  Changes to school records are disabled.
+                </p>
+              )}
             </>
           ) : (
             <>

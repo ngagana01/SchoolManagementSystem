@@ -1,15 +1,39 @@
-
 import axios from "axios";
 
-const API_URL =
+const REAL_API_URL =
   process.env.REACT_APP_API_URL || "http://localhost:5000";
 
+const DEMO_API_URL =
+  process.env.REACT_APP_DEMO_API_URL || "http://localhost:5001";
+
+// Real backend is the default.
+const getApiUrl = () => {
+  const environment = localStorage.getItem("authMode");
+
+  return environment === "demo"
+    ? DEMO_API_URL
+    : REAL_API_URL;
+};
+
+// Set the backend before login.
+export const setApiEnvironment = (environment) => {
+  if (!["real", "demo"].includes(environment)) {
+    throw new Error("Invalid API environment");
+  }
+
+  localStorage.setItem("authMode", environment);
+};
+
 const api = axios.create({
-  baseURL: `${API_URL.replace(/\/$/, "")}/api`,
+  baseURL: `${REAL_API_URL.replace(/\/$/, "")}/api`,
 });
 
 api.interceptors.request.use(
   (config) => {
+    const API_URL = getApiUrl();
+
+    config.baseURL = `${API_URL.replace(/\/$/, "")}/api`;
+
     const token = localStorage.getItem("token");
 
     if (token) {

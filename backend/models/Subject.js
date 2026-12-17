@@ -45,6 +45,10 @@ const SubjectSchema = new mongoose.Schema(
         },
       },
     ],
+        isDemo: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

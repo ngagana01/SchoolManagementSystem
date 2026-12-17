@@ -209,6 +209,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../utils/api";
 import { connectSocket, disconnectSocket } from "../utils/socket";
+import { showSuccess } from "../utils/toast";
 import "./Header.css";
 
 const FILE_BASE_URL =
@@ -236,6 +237,36 @@ function Header({ onMenuClick }) {
   const [searchError, setSearchError] = useState("");
   const [profilePicture, setProfilePicture] = useState("");
   const navigate = useNavigate();
+  const isDemoMode =
+  localStorage.getItem("authMode") === "demo";
+
+// =====================================
+// LOGOUT
+// =====================================
+const handleLogout = () => {
+  // Clear authentication session
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+
+  // Reset environment to real school login
+  localStorage.removeItem("authMode");
+
+  // Disconnect socket connection
+  disconnectSocket();
+
+  // Clear header data
+  setNotifications([]);
+  setUnreadCount(0);
+  setProfilePicture("");
+
+  showSuccess(
+    isDemoMode
+      ? "Demo session ended successfully."
+      : "Logged out successfully."
+  );
+
+  navigate("/login", { replace: true });
+};
 // FETCH LOGGED-IN USER PROFILE PHOTO
 // FETCH LOGGED-IN USER PROFILE PHOTO
 useEffect(() => {
@@ -597,6 +628,15 @@ useEffect(() => {
   <span>My Profile</span>
   <span>⌄</span>
 </Link>
+<button
+  type="button"
+  className="header-logout-button"
+  onClick={handleLogout}
+  title={isDemoMode ? "Exit Demo" : "Logout"}
+>
+  <i className="bi bi-box-arrow-right"></i>
+  <span>{isDemoMode ? "Exit Demo" : "Logout"}</span>
+</button>
       </div>
     </header>
   );
